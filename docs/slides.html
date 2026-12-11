@@ -241,62 +241,61 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
 </section>
 
 <section class="slide">
-  <h1 class="band">Theo loại câu hỏi: phần chung tốt, câu đặc trưng còn yếu</h1>
+  <h1 class="band">Điểm yếu: câu hỏi riêng của từng workshop</h1>
   <div class="body">
-    <div class="two">
-      <table>
-        <tr><th>Loại câu (v4)</th><th class="num">Đúng</th></tr>
-        <tr><td>Câu chung</td><td class="num">71%</td></tr>
-        <tr><td>Câu đặc trưng của workshop</td><td class="num pend">42%</td></tr>
-        <tr><td>Sức khỏe, an toàn</td><td class="num ok">93%</td></tr>
-      </table>
-      <ul class="s2">
-        <li>Phần chung + lớp an toàn: dùng lại ngay cho khóa khác.</li>
-        <li>Câu đặc trưng: diễn đạt đa dạng, ít dữ liệu.</li>
-        <li><b>Đã thử</b> gói kèm 36 câu mẫu: tốt hơn đúng chỗ yếu, nhưng lỗi an toàn +2 → <b>chưa bật</b>.</li>
-      </ul>
-    </div>
+    <table class="dec">
+      <tr><td><b>Vấn đề</b></td><td>Câu chung đúng <b>71%</b>, sức khỏe – an toàn <b>93%</b>, nhưng câu riêng của workshop chỉ <b>42%</b></td></tr>
+      <tr><td><b>Vì sao quan trọng</b></td><td>Gói riêng theo từng khóa là giá trị chính của sản phẩm</td></tr>
+      <tr><td><b>Thực tế</b></td><td>Cách hỏi đa dạng, mỗi mục ít ví dụ → máy chọn nhầm mục; người duyệt vẫn chặn được, nhưng nháp ít giúp</td></tr>
+      <tr><td><b>Đã xử lý</b></td><td>Thử thêm 36 câu mẫu vào gói: câu riêng tốt hơn, nhưng lỗi an toàn tăng 13 → 15 → <b>chưa bật</b></td></tr>
+      <tr><td><b>Hướng tiếp</b></td><td>Thu câu hỏi thật qua phản hồi người duyệt, đo lại sau mỗi khóa</td></tr>
+    </table>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Vì sản phẩm gồm phần chung và gói riêng, em tách kết quả theo hai loại câu hỏi. Phần chung và lớp an toàn đã dùng được; câu đặc trưng của từng workshop là chỗ yếu nhất, và hướng sửa là để mỗi gói mang theo câu hỏi mẫu của chính khóa đó.</aside>
+  <aside>Vì sản phẩm gồm phần chung và gói riêng, em tách kết quả theo loại câu hỏi. Câu riêng của từng workshop là điểm yếu nhất. Em đã thử một cách sửa, nhưng nó làm lỗi an toàn tăng, nên em chưa bật — an toàn được ưu tiên trước độ chính xác.</aside>
 </section>
+
 
 <section class="slide">
   <h1 class="band">Vì sao không dùng embedding và LLM</h1>
   <div class="body">
-    <div class="two even">
-      <div><p class="col">Embedding</p>
-        <ul class="s2"><li>Tin có dấu: tốt ngang TF-IDF</li><li>Tin không dấu: <b>26%</b> (TF-IDF 74%)</li><li>Điểm bị nén → ngưỡng an toàn kém</li><li>Giúp được: câu diễn đạt khác hẳn</li></ul></div>
-      <div><p class="col">LLM (3B, 7B trên GPU)</p>
-        <ul class="s2"><li>3B: từ chối cả câu có sẵn đáp án</li><li>7B: trả lời nhiều hơn nhưng <b>bịa ~1/4</b></li><li>Bịa "10 gam muối / 5 lít"</li><li>Giúp được: diễn đạt lại dữ kiện đã chắc</li></ul></div>
-    </div>
-    <p class="note">Chọn mô hình đơn giản vì <b>an toàn hơn</b>, không phải vì thiếu tài nguyên.</p>
+    <table class="dec">
+      <tr><td><b>Vấn đề</b></td><td>Mô hình hiện tại hiểu theo chữ, sai chủ yếu vì <b>trùng chữ bề mặt</b></td></tr>
+      <tr><td><b>Vì sao nhắc</b></td><td>Câu hỏi tự nhiên: sao không dùng mô hình hiểu nghĩa hoặc LLM?</td></tr>
+      <tr><td><b>Thực tế</b> (đã chạy trên GPU)</td><td>Embedding: tin không dấu chỉ đúng <b>26%</b> (TF-IDF 74%), điểm bị nén nên khó đặt ngưỡng an toàn<br>LLM 7B: <b>bịa khoảng 1/4 nháp</b>, ví dụ "10 gam muối"</td></tr>
+      <tr><td><b>Xử lý</b></td><td>Chọn TF-IDF vì <b>an toàn và đo được</b>, giữ người duyệt</td></tr>
+      <tr><td><b>Dùng được ở đâu</b></td><td>Embedding: câu diễn đạt khác hẳn · LLM: diễn đạt lại dữ kiện đã chắc, có người duyệt</td></tr>
+    </table>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Tài nguyên không phải giới hạn: em đã chạy 7B trên T4. Hai kỹ thuật này bị loại vì chất lượng với chính dữ liệu của bài toán, và em chỉ ra được cơ chế: dấu tiếng Việt và điểm bị nén với embedding; năng lực và xu hướng lấp chỗ trống với LLM.</aside>
+  <aside>Tài nguyên không phải giới hạn: em đã chạy mô hình 7B trên GPU. Hai kỹ thuật này bị loại vì chất lượng trên chính dữ liệu của bài toán, và em chỉ ra được cơ chế: dấu tiếng Việt và điểm bị nén với embedding; xu hướng lấp chỗ trống với LLM.</aside>
 </section>
 
+
 <section class="slide">
-  <h1 class="band">An toàn, công bằng và vận hành</h1>
+  <h1 class="band">An toàn và vận hành</h1>
   <div class="body">
     <div class="two even">
-      <ul class="s2">
+      <div><p class="col">An toàn</p><ul class="s2">
         <li>Máy chỉ tự gửi <b>thông điệp khẩn cấp đã duyệt</b>; còn lại qua người.</li>
-        <li>Không bịa: nguyên văn + nguồn.</li>
-        <li>Đóng gói: ứng dụng Python nhỏ, <b>không cần GPU</b>.</li>
         <li>Người lớn tuổi, gõ không dấu: <b>không bị thiệt</b>.</li>
-      </ul>
-      <ul class="s2">
-        <li><b>3 ms/tin</b> (tối ưu nhanh 5,4×), một máy chủ nhỏ.</li>
-        <li>Giám sát: khẩn cấp, tỷ lệ "chưa chắc", nháp bị sửa.</li>
-        <li><b>Học sau mỗi khóa</b>, báo cáo tại /bao-cao.</li>
-        <li>Nhiều khóa cùng lúc: <b>phân loại học chung, câu trả lời tách theo gói</b>.</li>
-      </ul>
+      </ul></div>
+      <div><p class="col">Vận hành</p><ul class="s2">
+        <li>Ứng dụng Python nhỏ, <b>không cần GPU</b>, <b>3 ms/tin</b>.</li>
+        <li>Nhiều khóa cùng lúc: câu trả lời <b>tách theo gói</b>, không lẫn.</li>
+        <li>Giám sát: tin khẩn cấp, tỷ lệ "chưa chắc", nháp bị sửa.</li>
+      </ul></div>
+    </div>
+    <p class="col" style="margin-top:.6cqw">Hướng phát triển</p>
+    <div class="two even">
+      <ul class="s2"><li><b>Nối Zalo OA, Messenger</b>: tin đến vào hàng đợi.</li></ul>
+      <ul class="s2"><li><b>Tra cứu nội bộ</b> cho đội chăm sóc.</li><li>Chatbot tự trả lời: mở dần khi có dữ liệu thật.</li></ul>
     </div>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Về an toàn: máy chỉ tự gửi đúng một loại tin là thông điệp khẩn cấp đã duyệt. Về vận hành: mỗi tin 3 mili giây, chi phí gần như bằng không; chi phí thật là giờ người duyệt, nên em đề xuất giám sát tỷ lệ nháp bị sửa và xử lý drift hằng tuần. Nhiều khóa chạy cùng lúc thì bộ phân loại học chung, còn câu trả lời luôn lấy từ gói của đúng khóa đó, nên không lẫn giá hay lịch giữa các khóa.</aside>
+  <aside>Về an toàn: máy chỉ tự gửi đúng một loại tin là thông điệp khẩn cấp đã duyệt. Về vận hành: mỗi tin 3 mili giây, chi phí gần như bằng không; chi phí thật là giờ người duyệt, nên em đề xuất giám sát tỷ lệ nháp bị sửa. Hướng phát triển: nối ứng dụng tin nhắn, làm công cụ tra cứu nội bộ; chatbot tự trả lời chỉ mở dần cho câu ít rủi ro khi có dữ liệu thật.</aside>
 </section>
+
 
 <section class="slide">
   <h1 class="band">Triển khai góp ích được gì</h1>

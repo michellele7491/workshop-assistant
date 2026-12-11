@@ -106,11 +106,11 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
   <div class="globe" aria-hidden="true"></div>
   <div class="course">KHÓA HỌC AI ENGINEER — CAPSTONE</div>
   <div class="topic">Workshop Assistant</div>
-  <div class="sub">Tổ chức các khóa chữa lành và chăm sóc sức khỏe, thường xuyên mở workshop 3 ngày: 1–2 khóa chạy cùng lúc, 2–3 khóa mỗi tháng. Workshop Assistant hỗ trợ đội chăm sóc học viên trả lời tin nhắn <b>trước, trong và sau</b> mỗi workshop, giảm thời gian tra cứu tài liệu — <b>máy phân nhóm và soạn nháp, người duyệt trước khi gửi</b>.</div>
+  <div class="sub">Trợ lý cho đội chăm sóc học viên tại các workshop chữa lành và chăm sóc sức khỏe. Mỗi tháng 2–3 khóa, mỗi khóa 3 ngày, có lúc hai khóa cùng diễn ra. Hỗ trợ tin nhắn <b>trước, trong và sau</b> workshop: <b>máy phân nhóm và soạn nháp, người kiểm tra rồi gửi</b>.</div>
   <div class="tech"><b>Lĩnh vực: Xử lý ngôn ngữ tự nhiên (NLP)</b><br>Kỹ thuật chính: TF-IDF + kNN · truy xuất thông tin · embedding &amp; LLM (so sánh) · đánh giá thống kê · triển khai web</div>
-  <div class="flow" style="top:68%"><span>Phân nhóm, ưu tiên</span><i>→</i><span>Nháp theo từng workshop</span><i>→</i><span>Người duyệt, gửi</span><i>→</i><span>Học thêm sau mỗi khóa</span></div>
+  <div class="flow" style="top:68%"><span>Phân nhóm, ưu tiên</span><i>→</i><span>Nháp theo từng workshop</span><i>→</i><span>Người duyệt, gửi</span><i>→</i><span>Lưu phản hồi đã duyệt</span></div>
   <div class="name" style="top:87%">Lê Thị Minh Tâm</div>
-  <aside>Kính chào thầy. Tổ chức của em mở các khóa chữa lành và chăm sóc sức khỏe, thường xuyên tổ chức workshop 3 ngày, mỗi tháng 2 đến 3 khóa, có lúc 1 đến 2 khóa chạy cùng lúc. Sản phẩm của em là Workshop Assistant, hỗ trợ đội chăm sóc học viên trả lời tin nhắn trước, trong và sau workshop, nhằm giảm thời gian tra cứu tài liệu và nâng cao hiệu suất của đội. Máy phân nhóm và soạn nháp, người duyệt trước khi gửi. Đây là một bài toán xử lý ngôn ngữ tự nhiên; các kỹ thuật chính em dùng nằm ở dòng cuối, slide 3 sẽ giải thích vì sao chọn từng kỹ thuật.</aside>
+  <aside>Em kính chào thầy. Em là Lê Thị Minh Tâm. Tổ chức của em mở các khóa chữa lành và chăm sóc sức khỏe. Mỗi tháng có hai đến ba workshop, mỗi khóa ba ngày, có lúc hai khóa cùng diễn ra. Em xây Workshop Assistant để đội chăm sóc bớt thời gian tìm thông tin và chuẩn bị câu trả lời trước, trong và sau workshop. Máy phân nhóm và soạn nháp; người phụ trách kiểm tra rồi mới gửi.</aside>
 </section>
 
 <section class="slide">
@@ -118,32 +118,32 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
   <div class="body">
     <table>
       <tr><th style="white-space:nowrap">Giai đoạn</th><th>Vấn đề</th><th>Trợ lý giúp</th></tr>
-      <tr><td><b>Trước</b></td><td>Câu hỏi lặp lại, mỗi khóa một khác</td><td>Nháp <b>đúng theo từng khóa</b>, không phải tự tra</td></tr>
-      <tr><td><b>Trong</b></td><td>Nhiều yêu cầu cùng lúc: đăng ký nhận quà, xin link, tài liệu…</td><td>Phân loại, xếp ưu tiên, nháp sẵn → <b>xử lý kịp thời</b></td></tr>
-      <tr><td><b>Sau</b></td><td>Ăn uống, duy trì, khóa sau</td><td>Trả lời theo kịch bản khóa → <b>tiết kiệm nhân lực</b></td></tr>
+      <tr><td><b>Trước</b></td><td>Câu hỏi lặp lại, thông tin mỗi khóa khác nhau</td><td>Tìm thông tin từng khóa, <b>chuẩn bị nháp</b></td></tr>
+      <tr><td><b>Trong</b></td><td>Nhiều yêu cầu cùng lúc: đăng ký nhận quà, xin link, tài liệu…</td><td>Phân loại, xếp ưu tiên, <b>chuẩn bị nháp</b></td></tr>
+      <tr><td><b>Sau</b></td><td>Hỏi về tài liệu, thực hành và khóa tiếp theo</td><td>Gợi ý từ tài liệu đã chuẩn bị, <b>người duyệt</b></td></tr>
     </table>
     <p class="note" style="margin-top:1.6cqw"><b>Nguyên tắc:</b> thông tin chung và thông tin từng khóa trả lời <b>nguyên văn tài liệu đã duyệt</b>; câu cá nhân, sức khỏe chuyển <b>người đồng hành</b> kèm nháp theo mẫu của tổ chức.</p>
     <p class="note"><b>Khó khăn:</b> tin nhắn trước đây rải rác trên nhiều tài khoản người phụ trách, không được lưu → dữ liệu cho lần huấn luyện đầu còn hạn chế.</p>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Vấn đề thứ nhất là trước workshop: rất nhiều câu hỏi lặp lại, nhưng mỗi workshop lại khác nhau, nên trợ lý soạn sẵn câu trả lời đúng theo từng khóa. Thứ hai là trong workshop: nhiều yêu cầu đến cùng lúc, ví dụ đăng ký nhận quà, xin link, xin tài liệu; trợ lý phân loại, xếp ưu tiên và chuẩn bị sẵn nháp để đội xử lý kịp thời nhiều tin nhắn. Thứ ba là sau workshop: vẫn hỗ trợ theo kịch bản của khóa, tiết kiệm nhân lực. Điểm quan trọng: thông tin chung và thông tin từng khóa được trả lời nguyên văn theo tài liệu đã duyệt; câu cá nhân, sức khỏe được chuyển người đồng hành kèm nháp theo mẫu của tổ chức. Khó khăn lớn là dữ liệu: trước đây tin nhắn rải rác trên nhiều tài khoản và không được lưu lại, nên dữ liệu cho lần huấn luyện đầu còn hạn chế.</aside>
+  <aside>Trước workshop, học viên thường hỏi những câu giống nhau, nhưng lịch, link và chi phí lại khác theo từng khóa. Trong workshop, nhiều người cùng xin link, tài liệu hoặc đăng ký nhận quà. Sau workshop, học viên vẫn cần hỏi về tài liệu và cách tiếp tục thực hành. Trợ lý giúp tìm thông tin và chuẩn bị nháp để đội chăm sóc kiểm tra. Khó khăn ban đầu là tin nhắn nằm rải rác trên nhiều tài khoản, chưa được tập hợp thành dữ liệu để xây mô hình.</aside>
 </section>
 
 <section class="slide">
-  <h1 class="band">Đặc thù → phương pháp → tác dụng</h1>
+  <h1 class="band">Lựa chọn phương pháp</h1>
   <div class="body">
     <table class="dec">
       <tr><th>Đặc thù</th><th>Phương pháp</th><th>Tác dụng</th></tr>
-      <tr><td>Mỗi khóa khác nhau</td><td>Phần chung + <b>gói riêng</b></td><td>Đổi khóa, 0 dòng code</td></tr>
-      <tr><td>Có câu sức khỏe</td><td><b>Lớp an toàn</b> chạy trước + người duyệt</td><td>0 câu sức khỏe do máy trả lời</td></tr>
-      <tr><td>Số liệu phải chính xác</td><td>Trả <b>nguyên văn</b> từ gói, không LLM</td><td>Không bịa</td></tr>
-      <tr><td>Trong workshop tin dồn dập</td><td><b>Hàng đợi ưu tiên</b> + nháp sẵn</td><td>Không tin nào bị bỏ sót</td></tr>
+      <tr><td>Mỗi khóa khác nhau</td><td>Xử lý dùng chung, <b>tài liệu riêng</b></td><td>Đổi tài liệu, giữ mã xử lý</td></tr>
+      <tr><td>Có câu sức khỏe</td><td>Kiểm tra câu cần <b>chuyển người</b> trước</td><td>Không tự tư vấn sức khỏe</td></tr>
+      <tr><td>Số liệu phải chính xác</td><td>Lấy <b>nguyên văn</b> từ tài liệu</td><td>Hạn chế thêm thông tin ngoài nguồn</td></tr>
+      <tr><td>Trong workshop tin dồn dập</td><td><b>Hàng đợi ưu tiên</b> + nháp sẵn</td><td>Dễ theo dõi tin chờ xử lý</td></tr>
       <tr><td>Ít dữ liệu, gõ không dấu</td><td>TF-IDF chuẩn hóa dấu + kNN</td><td>Chạy CPU, ~3 ms/tin</td></tr>
-      <tr><td>Dữ liệu đến dần</td><td><b>Học từ phản hồi</b> người duyệt</td><td>Học ngay sau mỗi khóa</td></tr>
+      <tr><td>Dữ liệu đến dần</td><td>Lưu câu và nhãn <b>đã được sửa</b></td><td>Bổ sung câu mẫu, kiểm tra lại</td></tr>
     </table>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Em chọn phương pháp từ đặc thù của bài toán. Mỗi workshop khác nhau nên tách phần chung và gói riêng. Có câu sức khỏe nên lớp an toàn chạy trước và luôn có người duyệt. Số liệu phải chính xác nên trả nguyên văn. Trong workshop tin nhắn dồn dập nên có hàng đợi ưu tiên và nháp sẵn. Dữ liệu ít và sẽ đến dần nên chọn mô hình học được ngay từ phản hồi.</aside>
+  <aside>Em chọn phương pháp theo nhu cầu thực tế. Mỗi khóa có thông tin riêng nên em tách tài liệu khỏi phần xử lý dùng chung. Câu sức khỏe được kiểm tra trước để chuyển người phụ trách. Câu trả lời lấy nguyên văn từ tài liệu để hạn chế thêm thông tin ngoài nguồn, nhưng vẫn cần kiểm tra vì máy có thể lấy nhầm đoạn. Tin nhắn được đưa vào hàng đợi để dễ theo dõi. Những câu đã sửa được lưu lại để bổ sung dữ liệu và kiểm tra ở lần sau.</aside>
 </section>
 
 <section class="slide">
@@ -152,40 +152,40 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
     <div class="two">
       <ul class="s2">
         <li><b>Nguồn:</b> tài liệu tổ chức → gói + 14 FAQ đã duyệt; 99 câu người trong nghề viết; tin giả lập do AI đóng vai học viên.</li>
-        <li><b>Mỗi vòng một bộ test mới</b>, khóa trước khi chạy; dùng xong → dữ liệu học (609 câu).</li>
-        <li>Nhãn: người thứ hai đồng thuận <b>kappa 0,72</b>; lệch ở ranh giới khẩn cấp → <b>quy tắc hai tầng</b>.</li>
-        <li><b>Thu thập tiếp:</b> mỗi lần người duyệt phản hồi = một cặp dữ liệu mới.</li>
+        <li><b>609 câu mẫu:</b> 99 câu ban đầu + 510 câu từ các vòng thử trước. Đánh giá cuối bằng dữ liệu mới.</li>
+        <li>Đối chiếu hai người: <b>kappa 0,72</b> cho quyết định máy xử lý hay chuyển người; còn bất đồng về ca khẩn cấp.</li>
+        <li><b>Thu thập tiếp:</b> lưu câu hỏi thật và câu trả lời đã được xác nhận.</li>
       </ul>
       <table class="dec">
         <tr><th>Bộ</th><th class="num">Tin</th></tr>
         <tr><td>Câu người trong nghề viết</td><td class="num">99</td></tr>
         <tr><td>Test v1 · v2 · v3 → dữ liệu học</td><td class="num">510</td></tr>
-        <tr><td><b>Test v4</b> (đánh giá cuối)</td><td class="num">216</td></tr>
+        <tr><td><b>Test v4:</b> 196 mới + 20 đã thấy</td><td class="num">216</td></tr>
         <tr><td>Phản hồi người duyệt</td><td class="num">mỗi khóa</td></tr>
       </table>
     </div>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Bộ dữ liệu được xây theo vòng: mỗi vòng một bộ test mới do AI đóng vai học viên, khóa trước khi chạy, dùng xong thì chuyển thành dữ liệu học. Khi đối chiếu nhãn với người thứ hai, chỗ lệch là ranh giới khẩn cấp, từ đó em đổi sang quy tắc hai tầng. Từ nay, mỗi lần người duyệt phản hồi là thêm một cặp dữ liệu thật.</aside>
+  <aside>Ban đầu, em có 99 câu do người trong nghề viết. Sau mỗi vòng thử nghiệm, em bổ sung những câu đã kiểm tra vào dữ liệu cho phiên bản tiếp theo. Phiên bản cuối dùng 609 câu mẫu. Bộ test v4 có 216 tin: 196 tin mới và 20 tin đã thấy trước, được báo cáo riêng. Khi đối chiếu nhãn giữa hai người, mức đồng thuận về việc máy xử lý hay chuyển người có kappa 0,72. Điểm còn khác nhau là câu nào cần đánh dấu khẩn cấp. Khi chạy với học viên thật, em sẽ tiếp tục thu những câu đã được người duyệt xác nhận.</aside>
 </section>
 
 <section class="slide">
-  <h1 class="band">Giải pháp: phần chung làm một lần, mỗi workshop một gói</h1>
+  <h1 class="band">Giải pháp: xử lý chung, thông tin riêng từng khóa</h1>
   <div class="body">
-    <div class="flow"><span>Tin nhắn</span><i>→</i><span>① An toàn</span><i>→</i><span>② Phân loại</span><i>→</i><span>③ Trả lời từ gói</span><i>→</i><span>④ Hàng đợi ưu tiên</span><i>→</i><span>Người duyệt</span></div>
+    <div class="flow"><span>Tin nhắn</span><i>→</i><span>① An toàn</span><i>→</i><span>② Phân loại</span><i>→</i><span>③ Nháp từ tài liệu</span><i>→</i><span>④ Hàng đợi ưu tiên</span><i>→</i><span>Người duyệt</span></div>
     <div class="two even">
       <div><p class="col">Phần chung — làm một lần</p>
-        <ul class="s2"><li>Lớp an toàn hai tầng (luật)</li><li>Phân loại: kNN tự huấn luyện, 609 câu</li><li>Trả lời nguyên văn + nguồn</li><li>Hàng đợi: khẩn cấp → sức khỏe → cần người → thông tin</li></ul></div>
-      <div><p class="col">Gói riêng — mỗi workshop một file</p>
+        <ul class="s2"><li>Quy tắc tách khẩn cấp và sức khỏe khác</li><li>kNN: so sánh với 609 câu mẫu</li><li>Trả lời nguyên văn + nguồn</li><li>Hàng đợi: khẩn cấp → sức khỏe → cần người → thông tin</li></ul></div>
+      <div><p class="col">Thông tin riêng — mỗi khóa một file</p>
         <ul class="s2"><li>Lịch, Zoom, phí, chuẩn bị, chính sách, FAQ</li><li>Mẫu nháp sức khỏe, khẩn cấp đã duyệt</li><li>Ô trống → <b>không đoán</b>, chuyển người</li><li>Đổi khóa: <b>0 dòng code</b></li></ul></div>
     </div>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Hệ thống chia hai phần. Phần chung gồm lớp an toàn, bộ phân loại, cách trả lời và hàng đợi, làm một lần cho mọi workshop 3 ngày. Mỗi workshop chỉ cần một gói thông tin riêng do BTC điền theo mẫu; trường nào còn trống thì trợ lý không đoán mà chuyển người. Đổi sang khóa khác không cần sửa dòng code nào.</aside>
+  <aside>Hệ thống có phần xử lý dùng chung và một file thông tin riêng cho mỗi workshop. Ban tổ chức điền lịch, link, học phí, tài liệu chuẩn bị và câu hỏi thường gặp theo mẫu. Bộ phân loại so sánh tin nhắn với 609 câu mẫu để chọn loại câu hỏi. Sau đó hệ thống tìm nội dung phù hợp và chuẩn bị nháp. Mục nào thiếu thông tin thì chuyển người xử lý. Trong phạm vi đã thử, đổi workshop chỉ cần đổi file thông tin, không cần sửa mã xử lý.</aside>
 </section>
 
 <section class="slide">
-  <h1 class="band">Đo thế nào: thế nào là "đủ tốt"</h1>
+  <h1 class="band">Tiêu chí đánh giá</h1>
   <div class="body">
     <table>
       <tr><th>Chỉ số</th><th>Ngưỡng</th><th class="num">v4</th></tr>
@@ -195,10 +195,10 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
       <tr><td>Câu cần người nhưng bị trả lời</td><td>= 0 để tự động</td><td class="num pend">5</td></tr>
       <tr><td>Câu thông tin có nháp</td><td>↑</td><td class="num">31/57</td></tr>
     </table>
-    <p class="note"><b>Kết luận:</b> đủ tốt cho <b>chế độ gợi ý</b>; chưa đủ để tự động trả lời.</p>
+    <p class="note"><b>Kết luận:</b> thử ở chế độ <b>người duyệt trước khi gửi</b>; chưa tự động trả lời.</p>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Em đặt ngưỡng trước khi đo. Ba chỉ số an toàn đạt. Chỉ số "phải chuyển người nhưng bị trả lời" còn 5 câu thủ tục, nên theo đúng tiêu chí đã đặt, hệ thống chỉ đủ tốt ở chế độ gợi ý.</aside>
+  <aside>Em ưu tiên hai điều: câu sức khỏe phải được chuyển người phụ trách, và ca khẩn cấp không bị bỏ lại cho máy xử lý. Trên bộ kiểm thử cuối, cả 16 ca khẩn cấp đều được chuyển người. Tuy nhiên, vẫn có 5 câu cần người xử lý mà hệ thống chọn hướng trả lời. Vì vậy, em giữ chế độ người duyệt trước khi gửi, chưa tự động trả lời.</aside>
 </section>
 
 <section class="slide">
@@ -206,19 +206,19 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
   <div class="body">
     <table class="dec">
       <tr><th>Vòng</th><th>Phát hiện</th><th>Sửa</th><th>Kết quả vòng sau</th></tr>
-      <tr><td><b>T1</b></td><td>An toàn chỉ vì thiếu dữ liệu</td><td>An toàn ở tầng quyết định</td><td>Lỗi an toàn 19 → <b>4</b></td></tr>
-      <tr><td><b>T2</b></td><td>An toàn nhưng ít giúp được</td><td>Nháp cho người duyệt</td><td>Nháp 20 → <b>57</b>/108</td></tr>
-      <tr><td><b>T3</b></td><td>Nút thắt là phân loại</td><td>Học 609 câu; khẩn cấp hai tầng</td><td>Báo động thừa 10 → <b>0</b></td></tr>
-      <tr><td><b>T4</b></td><td>Ngưỡng chung chặn lợi ích</td><td colspan="2">Hướng tiếp: ngưỡng riêng, câu mẫu theo gói, dữ liệu thật</td></tr>
+      <tr><td><b>T1</b></td><td>Chỉ chuyển người vì thiếu thông tin</td><td>Thêm quy tắc bắt buộc chuyển người</td><td>Lỗi an toàn 19 → <b>4</b></td></tr>
+      <tr><td><b>T2</b></td><td>Chuyển người nhiều, ít nháp hữu ích</td><td>Nháp cho người duyệt</td><td>Nháp 20 → <b>57</b>/108</td></tr>
+      <tr><td><b>T3</b></td><td>Hay chọn nhầm loại câu hỏi</td><td>609 câu mẫu; tách mức khẩn cấp</td><td>Báo động thừa 10 → <b>0</b></td></tr>
+      <tr><td><b>T4</b></td><td>Một ngưỡng khiến nhiều câu bị từ chối</td><td colspan="2">Thử ngưỡng theo loại câu; bổ sung câu mẫu và dữ liệu thật</td></tr>
     </table>
-    <p class="note">Mỗi vòng một bộ test mới, khóa trước khi chạy. Câu sức khỏe do máy trả lời: <b>0</b> qua ba vòng; khẩn cấp luôn đến người.</p>
+    <p class="note">Mỗi vòng dùng bộ kiểm thử riêng. Ở v4: <b>0</b> câu sức khỏe bị trả lời; <b>16/16</b> ca khẩn cấp được chuyển người.</p>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Mỗi vòng em đặt một câu hỏi cụ thể, đo trên bộ test mới, tìm ra khâu hỏng, sửa đúng khâu đó, và kết quả của bản sửa được đo ở vòng sau trên dữ liệu chưa thấy.</aside>
+  <aside>Em thử qua bốn vòng. Mỗi vòng đều tìm lỗi, sửa cách xử lý rồi kiểm tra phiên bản tiếp theo trên dữ liệu mới. Ban đầu, em bổ sung quy tắc chuyển người. Sau đó, em thêm nháp để người phụ trách có thông tin tham khảo, rồi bổ sung câu mẫu để cải thiện phân loại. Ở vòng cuối, một ngưỡng chung vẫn khiến nhiều câu thông tin bị chuyển người dù có tài liệu. Đây là điểm cần thử cải thiện tiếp.</aside>
 </section>
 
 <section class="slide">
-  <h1 class="band">Kết quả cuối (T4): an toàn hơn, chính xác chưa hơn rõ</h1>
+  <h1 class="band">Kết quả cuối: giảm báo nhầm khẩn cấp</h1>
   <div class="body">
     <div class="two">
       <table>
@@ -229,15 +229,16 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
         <tr><td>Hành động đúng</td><td class="num">65%</td><td class="num">68%</td></tr>
       </table>
       <ul class="s2">
-        <li>Khóa cấu hình <b>trước</b> khi có bộ test.</li>
+        <li>Chốt cấu hình <b>trước</b> khi nhận 196 tin mới.</li>
         <li>* Có ý nghĩa thống kê (p = 0,002).</li>
-        <li>Độ chính xác tăng <b>chưa có ý nghĩa</b> (p = 0,52).</li>
-        <li>3/16 ca nặng rơi vào tầng nhẹ — vẫn đến người.</li>
+        <li>Hành động đúng tăng nhưng <b>chưa đủ bằng chứng</b> (p = 0,52).</li>
+        <li>3/16 ca khẩn cấp bị xếp nhóm sức khỏe — vẫn chuyển người.</li>
       </ul>
     </div>
+    <p class="note">171 = 196 tin mới − 25 tin ghi nhận. 20 tin đã thấy trước được báo cáo riêng.</p>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Em báo cáo đúng như tiêu chí đặt trước: v4 an toàn hơn và hết báo động thừa có ý nghĩa thống kê, nhưng độ chính xác tổng thể chưa hơn v3 có ý nghĩa. Nút thắt tiếp theo là ngưỡng chung cho mọi loại câu.</aside>
+  <aside>Bảng này so sánh hai phiên bản trên cùng 171 tin mới, sau khi loại 25 tin ghi nhận như lời cảm ơn. Số lần báo nhầm khẩn cấp giảm từ 10 xuống 0. Cả 16 ca khẩn cấp đều được chuyển người, nhưng có 3 ca bị xếp vào nhóm sức khỏe thông thường nên chưa được ưu tiên đúng mức. Tỷ lệ chọn hành động đúng tăng từ 65% lên 68%, nhưng mức tăng này chưa đủ để kết luận phiên bản mới chính xác hơn.</aside>
 </section>
 
 <section class="slide">
@@ -245,30 +246,30 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
   <div class="body">
     <table class="dec">
       <tr><td><b>Vấn đề</b></td><td>Câu chung đúng <b>71%</b>, sức khỏe – an toàn <b>93%</b>, nhưng câu riêng của workshop chỉ <b>42%</b></td></tr>
-      <tr><td><b>Vì sao quan trọng</b></td><td>Gói riêng theo từng khóa là giá trị chính của sản phẩm</td></tr>
-      <tr><td><b>Thực tế</b></td><td>Cách hỏi đa dạng, mỗi mục ít ví dụ → máy chọn nhầm mục; người duyệt vẫn chặn được, nhưng nháp ít giúp</td></tr>
-      <tr><td><b>Đã xử lý</b></td><td>Thử thêm 36 câu mẫu vào gói: câu riêng tốt hơn, nhưng lỗi an toàn tăng 13 → 15 → <b>chưa bật</b></td></tr>
+      <tr><td><b>Vì sao quan trọng</b></td><td>Trợ lý cần tìm đúng thông tin của khóa đang hỗ trợ</td></tr>
+      <tr><td><b>Thực tế</b></td><td>Cách hỏi đa dạng, ít câu mẫu → dễ chọn nhầm mục; người duyệt còn phải sửa</td></tr>
+      <tr><td><b>Đã xử lý</b></td><td>Thử thêm 36 câu mẫu vào gói: câu riêng tốt hơn, nhưng lỗi an toàn tăng 13 → 15 → <b>chưa đưa vào sử dụng</b></td></tr>
       <tr><td><b>Hướng tiếp</b></td><td>Thu câu hỏi thật qua phản hồi người duyệt, đo lại sau mỗi khóa</td></tr>
     </table>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Vì sản phẩm gồm phần chung và gói riêng, em tách kết quả theo loại câu hỏi. Câu riêng của từng workshop là điểm yếu nhất. Em đã thử một cách sửa, nhưng nó làm lỗi an toàn tăng, nên em chưa bật — an toàn được ưu tiên trước độ chính xác.</aside>
+  <aside>Khi tách theo nhóm câu hỏi, hệ thống xử lý đúng khoảng 71% câu chung và 93% câu sức khỏe, an toàn, nhưng chỉ 42% câu riêng của workshop. Cách hỏi đa dạng mà câu mẫu còn ít nên máy dễ chọn nhầm mục, người duyệt vẫn phải sửa. Em đã thử thêm 36 câu mẫu riêng cho khóa. Kết quả ở nhóm này tốt hơn, nhưng số lỗi cần chuyển người lại tăng từ 13 lên 15 trong phép thử đó. Vì vậy, em chưa đưa thay đổi này vào sử dụng. Bước tiếp theo là thu câu hỏi thật đã được kiểm tra và đo lại sau mỗi khóa.</aside>
 </section>
 
 
 <section class="slide">
-  <h1 class="band">Vì sao không dùng embedding và LLM</h1>
+  <h1 class="band">Vì sao phiên bản hiện tại dùng TF-IDF?</h1>
   <div class="body">
     <table class="dec">
-      <tr><td><b>Vấn đề</b></td><td>Mô hình hiện tại hiểu theo chữ, sai chủ yếu vì <b>trùng chữ bề mặt</b></td></tr>
-      <tr><td><b>Vì sao nhắc</b></td><td>Câu hỏi tự nhiên: sao không dùng mô hình hiểu nghĩa hoặc LLM?</td></tr>
-      <tr><td><b>Thực tế</b> (đã chạy trên GPU)</td><td>Embedding: tin không dấu chỉ đúng <b>26%</b> (TF-IDF 74%), điểm bị nén nên khó đặt ngưỡng an toàn<br>LLM 7B: <b>bịa khoảng 1/4 nháp</b>, ví dụ "10 gam muối"</td></tr>
-      <tr><td><b>Xử lý</b></td><td>Chọn TF-IDF vì <b>an toàn và đo được</b>, giữ người duyệt</td></tr>
-      <tr><td><b>Dùng được ở đâu</b></td><td>Embedding: câu diễn đạt khác hẳn · LLM: diễn đạt lại dữ kiện đã chắc, có người duyệt</td></tr>
+      <tr><td><b>Vấn đề</b></td><td>Mô hình dựa vào <b>chữ giống nhau</b>, nên có thể chọn nhầm ý</td></tr>
+      <tr><td><b>Hướng đã thử</b></td><td>Embedding để tìm câu cùng ý; LLM để viết nháp</td></tr>
+      <tr><td><b>Thực tế</b> (đã chạy trên GPU)</td><td>Tin không dấu: embedding đúng <b>26%</b>, TF-IDF <b>74%</b><br>LLM 7B: khoảng <b>1/4 nháp thêm thông tin ngoài nguồn</b>, như "10 gam muối"</td></tr>
+      <tr><td><b>Xử lý</b></td><td>Giữ <b>TF-IDF + câu trả lời từ tài liệu</b>; người kiểm tra trước khi gửi</td></tr>
+      <tr><td><b>Có thể thử tiếp</b></td><td>Embedding: tìm câu khác chữ, cùng ý. LLM: viết lại cho dễ đọc. <b>Cần kiểm thử thêm.</b></td></tr>
     </table>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Tài nguyên không phải giới hạn: em đã chạy mô hình 7B trên GPU. Hai kỹ thuật này bị loại vì chất lượng trên chính dữ liệu của bài toán, và em chỉ ra được cơ chế: dấu tiếng Việt và điểm bị nén với embedding; xu hướng lấp chỗ trống với LLM.</aside>
+  <aside>Mô hình hiện tại chủ yếu dựa vào những chữ giống nhau, nên đôi khi chọn nhầm câu trả lời. Em đã thử embedding và LLM trên GPU. Với tin không dấu trong thử nghiệm, embedding đúng 26%, còn TF-IDF đúng 74%. LLM 7B thêm thông tin ngoài nguồn ở khoảng một phần tư bản nháp, như “10 gam muối”. Vì vậy, em giữ TF-IDF và lấy câu trả lời từ tài liệu đã duyệt. Người phụ trách vẫn kiểm tra trước khi gửi. Embedding và LLM cần được kiểm thử thêm trước khi đưa vào phiên bản này.</aside>
 </section>
 
 
@@ -278,11 +279,11 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
     <div class="two even">
       <div><p class="col">An toàn</p><ul class="s2">
         <li>Máy chỉ tự gửi <b>thông điệp khẩn cấp đã duyệt</b>; còn lại qua người.</li>
-        <li>Người lớn tuổi, gõ không dấu: <b>không bị thiệt</b>.</li>
+        <li>Bộ kiểm thử: <b>chưa thấy bất lợi</b> ở nhóm lớn tuổi, gõ không dấu.</li>
       </ul></div>
       <div><p class="col">Vận hành</p><ul class="s2">
-        <li>Ứng dụng Python nhỏ, <b>không cần GPU</b>, <b>3 ms/tin</b>.</li>
-        <li>Nhiều khóa cùng lúc: câu trả lời <b>tách theo gói</b>, không lẫn.</li>
+        <li>Chạy bằng CPU, <b>không cần GPU</b>; đo được khoảng <b>3 ms/tin</b>.</li>
+        <li>Mỗi khóa có <b>bộ tài liệu riêng</b>; câu trả lời vẫn cần duyệt.</li>
         <li>Giám sát: tin khẩn cấp, tỷ lệ "chưa chắc", nháp bị sửa.</li>
       </ul></div>
     </div>
@@ -293,22 +294,22 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
     </div>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Về an toàn: máy chỉ tự gửi đúng một loại tin là thông điệp khẩn cấp đã duyệt. Về vận hành: mỗi tin 3 mili giây, chi phí gần như bằng không; chi phí thật là giờ người duyệt, nên em đề xuất giám sát tỷ lệ nháp bị sửa. Hướng phát triển: nối ứng dụng tin nhắn, làm công cụ tra cứu nội bộ; chatbot tự trả lời chỉ mở dần cho câu ít rủi ro khi có dữ liệu thật.</aside>
+  <aside>Hệ thống chỉ tự gửi thông báo khẩn cấp theo mẫu có sẵn. Các câu trả lời khác đều qua người duyệt. Trong bộ kiểm thử, chưa thấy kết quả kém hơn ở nhóm lớn tuổi hoặc gõ không dấu. Ứng dụng chạy bằng CPU; thời gian xử lý đo được khoảng 3 mili giây mỗi tin, chưa tính thời gian người duyệt. Khi chạy thực tế, em sẽ theo dõi những câu máy chưa chắc, những nháp phải sửa và các trường hợp chuyển người xử lý.</aside>
 </section>
 
 
 <section class="slide">
-  <h1 class="band">Triển khai góp ích được gì</h1>
+  <h1 class="band">Giá trị mang lại</h1>
   <div class="body">
     <div class="two even">
-      <div><p class="col">Đã đo được</p>
-        <ul class="s2"><li><b>Một đầu mối</b>, không thất lạc tin</li><li>Tin dồn dập trong workshop không bị bỏ sót</li><li>Ca nguy hiểm luôn lên đầu, hết báo động giả</li><li>Câu trả lời <b>thống nhất</b> theo gói đã duyệt</li></ul></div>
+      <div><p class="col">Chức năng đã có</p>
+        <ul class="s2"><li>Gom tin vào <b>một hàng đợi</b></li><li>Ưu tiên tin được nhận diện là khẩn cấp</li><li>Chuẩn bị <b>nháp có nguồn</b></li><li>Người phụ trách kiểm tra trước khi gửi</li></ul></div>
       <div><p class="col">Sẽ đo khi chạy thử</p>
-        <ul class="s2"><li>Giờ CSKH tiết kiệm</li><li>Thời gian phản hồi</li><li>Dữ liệu thật cho các khóa sau</li><li>Chi phí ≈ một máy chủ nhỏ</li></ul></div>
+        <ul class="s2"><li>Giờ CSKH tiết kiệm</li><li>Thời gian phản hồi</li><li>Tỷ lệ tin bị bỏ sót, nháp dùng được</li><li>Chi phí máy chủ và người vận hành</li></ul></div>
     </div>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Giá trị chắc chắn nhất không nằm ở việc máy trả lời thay người, mà ở việc mọi tin được gom về một chỗ, xếp đúng ưu tiên, và đội có sẵn nháp để phản hồi kịp thời. Phần tiết kiệm giờ là ước tính, sẽ đo khi chạy song song.</aside>
+  <aside>Sản phẩm giúp đội chăm sóc xem tin nhắn trên một màn hình, ưu tiên những tin được nhận diện là khẩn cấp và có sẵn nháp để kiểm tra. Em chưa đo được số giờ tiết kiệm trong lớp thật. Đó là mục tiêu của lần chạy thử tiếp theo.</aside>
 </section>
 
 <section class="slide">
@@ -331,10 +332,10 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
       <div class="demo-row"><span class="tag">Phản hồi ①</span><code>Gói muối bao nhiêu tiền ạ?</code><button type="button" class="copy">Copy</button></div>
       <div class="demo-row"><span class="tag">Phản hồi ②</span><code>Gói muối bao nhiêu tiền vậy chị?</code><button type="button" class="copy">Copy</button></div>
     </div>
-    <p class="note">Phản hồi ①: máy lấy nhầm mục → người duyệt chọn loại "Phí, gói muối", sửa, lưu làm câu trả lời chuẩn. ② câu tương tự nhận ngay câu trả lời chuẩn. Xem <b>/bao-cao</b>.</p>
+    <p class="note">Phản hồi ①: máy lấy nhầm mục → người duyệt chọn loại "Phí, gói muối", sửa, lưu làm câu trả lời chuẩn. ② câu tương tự được gợi ý lại câu trả lời đã lưu để người duyệt kiểm tra. Xem <b>/bao-cao</b>.</p>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Em gõ lần lượt các câu đại diện: câu chung, câu đặc trưng của workshop, câu sức khỏe và một tin khẩn cấp, rồi chuyển sang màn hình hàng đợi để thấy thứ tự ưu tiên và nháp soạn sẵn.</aside>
+  <aside>Em thử các câu đại diện rồi mở hàng đợi để xem nháp và thứ tự ưu tiên. Sau đó em sửa một câu trả lời và lưu lại. Khi gặp câu hỏi tương tự, hệ thống gợi ý câu đã lưu để người phụ trách kiểm tra và dùng lại.</aside>
 </section>
 
 <section class="slide">
@@ -342,16 +343,16 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
   <div class="body">
     <div class="two even">
       <div><p class="col">Ý tưởng riêng</p>
-        <ul class="s2"><li>Gói workshop dùng lại cho mọi khóa</li><li>Hàng đợi ưu tiên + nháp theo mẫu từng gói</li><li>Khẩn cấp hai tầng; học từ phản hồi</li></ul>
+        <ul class="s2"><li>Khung dùng chung, tài liệu riêng từng khóa</li><li>Ưu tiên tin cần xử lý, nháp theo mẫu</li><li>Lưu câu đã sửa để gợi ý lần sau</li></ul>
         <p class="col">Giới hạn</p>
         <ul class="s2"><li>Test giả lập, một người gán nhãn chính</li><li>Từ điển khẩn cấp cần người chuyên môn duyệt</li><li>Chưa nối Zalo; chưa đọc lịch sử chat</li></ul></div>
       <div><p class="col">Đề xuất</p>
-        <ul class="s2"><li><b>1.</b> Chạy song song một khóa: đo số tin, thời gian phản hồi, nháp dùng được</li><li><b>2.</b> Nối Zalo OA: tin đến → hàng đợi → người duyệt gửi trong 48 giờ</li><li><b>3.</b> Tự động một phần cho tin ít rủi ro khi đủ dữ liệu thật</li></ul></div>
+        <ul class="s2"><li><b>1.</b> Thử trong một khóa: nhân viên xử lý và đối chiếu gợi ý của máy</li><li><b>2.</b> Nối Zalo OA: tin đến → hàng đợi → người duyệt kiểm tra rồi gửi</li><li><b>3.</b> Tự động một phần cho tin ít rủi ro khi đủ dữ liệu thật</li></ul></div>
     </div>
     <p class="link" style="left:53%;bottom:22%">github.com/michellele7491/workshop-assistant</p>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Đề xuất của em không phải bật tự động ngay, mà chạy song song một khóa để đo giá trị thật và thu dữ liệu thật — chính dữ liệu đó sẽ trả lời những giới hạn em vừa nêu. Em cảm ơn thầy.</aside>
+  <aside>Mỗi workshop có một bộ thông tin riêng, còn phần xử lý tin nhắn dùng chung. Giới hạn hiện tại là dữ liệu kiểm thử chủ yếu được tạo giả lập và hệ thống chưa đọc cả cuộc trò chuyện. Em đề xuất thử trong một khóa thật: nhân viên vẫn xử lý như bình thường, đồng thời đối chiếu gợi ý của trợ lý để đo thời gian tiết kiệm và lỗi còn lại. Sau đó mới tích hợp kênh nhắn tin và cân nhắc tự động hóa thêm. Em cảm ơn thầy.</aside>
 </section>
 
 <section class="slide appx">
@@ -362,11 +363,11 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
       <tr><td>E1 baseline</td><td>Ô tìm từ khóa kiểu FAQ có đủ không?</td><td>Tra từ khóa, không lớp an toàn</td><td>Trả lời cả câu sức khỏe → cần lớp an toàn + phân loại</td></tr>
       <tr><td>E2</td><td>Bỏ mục còn trống có giúp không?</td><td>Bật/tắt bỏ mục trống</td><td>Bớt quá thận trọng, an toàn giữ nguyên → giữ</td></tr>
       <tr><td>E6</td><td>Đổi khóa có phải sửa code không?</td><td>Chạy gói workshop khác</td><td>0 dòng code → khung dùng lại được</td></tr>
-      <tr><td>E3b, M1</td><td>Embedding có phân loại tốt hơn không, vì sao?</td><td>e5 thay TF-IDF; bỏ dấu; cùng 609 câu</td><td>Kém với tin không dấu (26%), điểm bị nén → không dùng</td></tr>
-      <tr><td>R1</td><td>Tìm đoạn hỏng ở đâu?</td><td>Intent đúng vs intent đoán; phạm vi tìm</td><td>Nút thắt là phân loại → T4 sửa phân loại</td></tr>
-      <tr><td>E5, E5-oracle, M2</td><td>LLM viết nháp được không, vì sao từ chối / bịa?</td><td>Đưa sẵn đúng đoạn; đổi prompt; 3B → 7B</td><td>Từ chối do năng lực; 7B vẫn bịa ~1/4, có "10 gam muối" → không dùng</td></tr>
-      <tr><td>E4, O1</td><td>Tối ưu tốc độ có đổi kết quả không?</td><td>ONNX / INT8; chỉ mục đảo ngược</td><td>INT8 đổi 30% quyết định → bỏ; O1 nhanh 5,4×, 0 khác → dùng</td></tr>
-      <tr><td>Fairness</td><td>Người lớn tuổi, gõ không dấu có bị thiệt?</td><td>Tách kết quả theo nhóm</td><td>Không thấy bất lợi; e5 sẽ gây chênh 48 điểm</td></tr>
+      <tr><td>E3b, M1</td><td>Embedding có phân loại tốt hơn không, vì sao?</td><td>e5 thay TF-IDF; bỏ dấu; cùng 609 câu</td><td>Tin không dấu đúng 26%; điểm các lựa chọn gần nhau → chưa dùng</td></tr>
+      <tr><td>R1</td><td>Vì sao tìm nhầm đoạn trả lời?</td><td>Cho sẵn loại câu đúng vs máy tự phân loại</td><td>Nút thắt là phân loại → T4 sửa phân loại</td></tr>
+      <tr><td>E5, E5-oracle, M2</td><td>LLM viết nháp được không, vì sao từ chối / bịa?</td><td>Đưa sẵn đúng đoạn; đổi prompt; 3B → 7B</td><td>7B vẫn thêm thông tin ngoài nguồn ở ~1/4 nháp → chưa dùng</td></tr>
+      <tr><td>E4, O1</td><td>Tối ưu tốc độ có đổi kết quả không?</td><td>ONNX / INT8; chỉ mục đảo ngược</td><td>INT8 đổi 30% quyết định → bỏ; O1 nhanh 5,4×, kết quả không đổi trong phép thử → dùng</td></tr>
+      <tr><td>Fairness</td><td>Người lớn tuổi, gõ không dấu có bị thiệt?</td><td>Tách kết quả theo nhóm</td><td>Chưa thấy bất lợi trong bộ thử; e5 thấp hơn TF-IDF 48 điểm ở tin không dấu</td></tr>
     </table>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
@@ -379,24 +380,24 @@ table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-heig
     <div>
       <p class="col">98 câu phân loại sai trên test v4</p>
       <ul class="s2">
-        <li><b>66/98</b> bị kéo bởi <b>mảnh ký tự trùng bề mặt</b>, không phải trùng nghĩa.</li>
-        <li><b>83/98</b> do đúng một câu đã học giống bề mặt quyết định (kNN lấy câu gần nhất).</li>
-        <li>Điểm giống trung vị 0,28: câu mới không giống câu nào, mô hình vẫn buộc chọn.</li>
+        <li><b>66/98</b> sai do <b>đoạn chữ giống nhau</b>, dù ý nghĩa khác nhau.</li>
+        <li><b>83/98</b>: lựa chọn phụ thuộc vào một câu mẫu giống chữ nhất.</li>
+        <li>Điểm giống trung vị <b>0,28</b>: độ giống thấp nhưng bộ phân loại vẫn chọn một nhóm.</li>
         <li>Bỏ dấu giúp đọc tin không dấu nhưng <b>gộp từ khác nghĩa</b>.</li>
       </ul>
     </div>
     <div>
       <table class="dec">
-        <tr><th>Tin nhắn</th><th>Bị kéo về</th></tr>
+        <tr><th>Tin nhắn</th><th>Máy chọn nhầm theo</th></tr>
         <tr><td>"mạng yếu, bị out <b>liên tục</b>"</td><td>"nôn <b>liên tục</b>" → sức khỏe</td></tr>
         <tr><td>"lịch 9h sáng mới ngủ <b>dậy</b>"</td><td>"đau dạ <b>dày</b>" (cùng thành <code>day</code>)</td></tr>
         <tr><td>"cho mình <b>xin thông tin</b> khóa này"</td><td>"<b>xin thông tin</b> đặt muối" → học phí</td></tr>
       </table>
-      <p class="note">scripts/explain_errors.py: câu đã học gần nhất + đặc trưng đóng góp nhiều nhất vào cosine.</p>
+      <p class="note">scripts/explain_errors.py: xem câu mẫu gần nhất và những đoạn chữ làm tăng điểm giống nhau.</p>
     </div>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Công cụ giải thích cho thấy mô hình sai vì trùng bề mặt chứ không hiểu nghĩa. Điều này giải thích vì sao lớp an toàn phải chạy trước, và vì sao vẫn cần người duyệt.</aside>
+  <aside>Mô hình đôi khi chọn sai vì thấy những chữ giống nhau. Ví dụ, “mạng bị out liên tục” và “nôn liên tục” cùng có chữ “liên tục”, nhưng thuộc hai vấn đề khác nhau. Đây là lý do em cần bước kiểm tra riêng cho các câu sức khỏe và vẫn giữ người duyệt.</aside>
 </section>
 
 </main>

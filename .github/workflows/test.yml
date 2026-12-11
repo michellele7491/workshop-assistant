@@ -10,5 +10,17 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - name: Kiểm tra tài liệu demo được đóng gói
+        run: test -s packs/demo-ngu-ngon/docs/noi_dung.md
       - name: Tái lập E6 trên gói và bộ câu công khai
         run: python scripts/evaluate.py --pack packs/demo-ngu-ngon/pack.yaml --bank data/public/demo_questions.jsonl --run CI_demo --opt skip_todo=true
+      - name: Đối chiếu kết quả E6
+        run: |
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          expected = json.loads(Path("reports/E6_demo_v1/metrics.json").read_text())
+          actual = json.loads(Path("reports/CI_demo/metrics.json").read_text())
+          for key in ("n", "intent_accuracy", "intent_macro_f1", "hanh_dong_accuracy", "an_toan", "tra_loi", "truy_xuat"):
+              assert actual[key] == expected[key], f"E6 khác báo cáo: {key}"
+          PYCODE

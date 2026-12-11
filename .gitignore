@@ -4,6 +4,8 @@ data/private/
 packs/thanh-loc-than-tam-2026-09/
 packs/*/docs/*
 !packs/*/docs/.gitkeep
+# Chỉ phát hành tài liệu workshop giả lập này
+!packs/demo-ngu-ngon/docs/noi_dung.md
 __pycache__/
 .DS_Store
 artifacts/
@@ -15,3 +17,6 @@ docs/DE_BAI_CAPSTONE.md
 _to_delete/
 reports/CI_demo/
 docs/KICH_BAN_VIDEO.md
+
+# Video nộp riêng trên Classroom
+Zoom/

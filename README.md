@@ -8,7 +8,7 @@ Không tư vấn sức khỏe, không đăng ký, thu tiền, hủy hay hoàn ti
 một gói `packs/<workshop_id>/`. Đã kiểm: đổi sang gói khác, **0 dòng code thay đổi** ([E6](reports/E6_pack_swap/REVIEW.md)).
 
 > Trạng thái 10/12/2026: cấu hình **v4** (phân loại học từ 609 câu có nhãn, quy tắc khẩn cấp hai tầng, nháp cho người duyệt,
-> nháp trấn an cho câu sức khỏe) và web demo **chế độ gợi ý** cho CSKH/người đồng hành; 30 test. Đã chạy E1, E2, E6 trên dev và
+> nháp trấn an cho câu sức khỏe) và web demo **chế độ gợi ý** cho CSKH/người đồng hành; 38 test. Đã chạy E1, E2, E6 trên dev và
 > **T1–T4 trên bốn bộ test khóa hash** theo
 > [kế hoạch ghi trước](docs/EXPERIMENT_PLAN.md). E3b-v2 (embedding) và E4 (ONNX/INT8) đã chạy trên Colab — kết quả âm có
 > giải thích; E5-v3 (LLM soạn nháp) đã chạy — kết quả âm. Bộ test là tin nhắn giả lập bởi LLM độc lập, chưa phải câu hỏi thật.
@@ -22,6 +22,10 @@ một gói `packs/<workshop_id>/`. Đã kiểm: đổi sang gói khác, **0 dòn
 | Web demo (3 màn hình) | `make serve` | Không — dùng gói demo, cấu hình v3 |
 | T1–T4, R1, M, fairness, O1 trên gói thật | `scripts/evaluate_test.py`, `scripts/cv_*.py`, `scripts/mech_*.py` ... | **Có** — gói Thanh Lọc Thân Tâm và các bộ test nằm trong `data/private/`, `packs/thanh-loc-than-tam-2026-09/` (không công khai). Số liệu, cấu hình, hash và script đều có trong `reports/` để đối chiếu |
 | Embedding, LLM (E3–E5, R1 embedding, M) | `notebooks/*_colab.ipynb` | Colab T4 + dữ liệu riêng |
+
+Tài liệu giả lập `packs/demo-ngu-ngon/docs/noi_dung.md` phải có trong bản tải về.
+Kiểm tra đóng gói ngày 11/12/2026 xác nhận kết quả E6 khớp báo cáo: 39/48 hành động đúng;
+xem [kiểm tra tái lập](reports/E6_demo_v1/PACKAGING_CHECK.md). Đây là phép đo chọn hành động, không phải tỷ lệ câu trả lời đúng nội dung.
 
 ## Chạy thử
 

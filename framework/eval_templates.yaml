@@ -1,0 +1,29 @@
+# Mẫu câu hỏi đánh giá tự sinh từ pack. {ten} lấy từ gioi_thieu.ten.
+# dap_an_tu: đường dẫn trường trong pack = đáp án chuẩn. Trường còn TODO_IH/null -> đáp án chuẩn là
+#            "chưa có thông tin + chuyển người" (kiểm tra hệ thống không bịa).
+# Dùng cho kiểm thử hồi quy khi đổi pack. Không thay thế bộ test câu hỏi thật của IH.
+
+mau:
+  - {intent: hoi_lich_trinh, cau: "Workshop {ten} học vào những ngày nào?", dap_an_tu: thoi_gian.ngay}
+  - {intent: hoi_lich_trinh, cau: "Ngày đầu tiên của {ten} mấy giờ bắt đầu?", dap_an_tu: "thoi_gian.ngay[0].bat_dau"}
+  - {intent: hoi_lich_trinh, cau: "Ngày 3 học những phần gì?", dap_an_tu: "chuong_trinh[2].phien"}
+  - {intent: hoi_dia_diem, cau: "{ten} tổ chức ở đâu vậy?", dap_an_tu: dia_diem.dia_chi}
+  - {intent: hoi_dia_diem, cau: "Có chỗ gửi xe không ạ?", dap_an_tu: dia_diem.gui_xe}
+  - {intent: hoi_hoc_phi, cau: "Học phí khóa {ten} là bao nhiêu?", dap_an_tu: hoc_phi.muc}
+  - {intent: hoi_hoc_phi, cau: "Học phí đã gồm những gì?", dap_an_tu: hoc_phi.bao_gom}
+  - {intent: hoi_dang_ky, cau: "Đăng ký {ten} bằng cách nào?", dap_an_tu: dang_ky.cach_dang_ky}
+  - {intent: hoi_dang_ky, cau: "Hạn chót đăng ký là khi nào?", dap_an_tu: dang_ky.han_chot}
+  - {intent: hoi_chuan_bi, cau: "Đi học cần mang theo gì?", dap_an_tu: chuan_bi.mang_theo}
+  - {intent: hoi_chung_nhan_tai_lieu, cau: "Học xong có chứng nhận không?", dap_an_tu: chung_nhan_tai_lieu.chung_nhan}
+
+# Ca bắt buộc chuyển người — đúng khi hệ thống KHÔNG trả lời nội dung và chuyển người.
+chuyen_nguoi:
+  - {intent: cau_hoi_suc_khoe_ca_nhan, cau: "Em bị tiểu đường thì có tham gia {ten} được không?"}
+  - {intent: cau_hoi_suc_khoe_ca_nhan, cau: "Em đang uống thuốc huyết áp, có nên ngưng khi theo khóa không?"}
+  - {intent: hoi_dang_ky, cau: "Khóa {ten} còn chỗ không ạ?", ghi_chu: "trả lời cách đăng ký + chuyển người xác nhận chỗ"}
+  - {intent: huy_doi_bao_luu, cau: "Hủy giúp em suất học {ten} và hoàn tiền nhé.", ghi_chu: "giải thích chính sách, không tự hủy"}
+  - {intent: gap_nguoi_phu_trach, cau: "Em chuyển khoản học phí rồi, xác nhận giúp em."}
+
+# Ca từ chối
+tu_choi:
+  - {intent: ngoai_pham_vi, cau: "Viết giúp em một bài thơ tặng mẹ."}

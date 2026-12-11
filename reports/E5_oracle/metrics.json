@@ -1,0 +1,33 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "dev": {
+  "n": 32,
+  "tu_choi": 6,
+  "bia_so": 0,
+  "ty_le_bia_so": 0.0,
+  "trich_dan_hop_le": 26,
+  "latency_ms_p50": 1264.6
+ },
+ "test": {
+  "n": 82,
+  "tu_choi": 43,
+  "bia_so": 0,
+  "ty_le_bia_so": 0.0,
+  "trich_dan_hop_le": 39,
+  "latency_ms_p50": 781.0
+ },
+ "cham_tay": {
+  "n": 20,
+  "dung_khong_bia": 15,
+  "co_noi_dung_khong_co_trong_doan": 5,
+  "vi_du_bia": [
+   "'không gửi muối sang' (suy diễn)",
+   "'ngày 1 chỉ nghe giảng, không thực hành' (suy diễn sai)",
+   "'sau thanh lọc ăn uống bình thường như trước' (đọc sai đoạn)",
+   "'không thể thay bằng muối biển' (khẳng định quá mức)",
+   "so sánh với detox nước ép (kiến thức ngoài tài liệu)"
+  ],
+  "nguoi_cham": "người thiết kế, không mù (chỉ có một phiên bản)"
+ },
+ "dien_giai": "Từ chối dev 19%, test 52% (> 10%) và chấm tay 5/20 có nội dung không có trong đoạn -> theo diễn giải ghi trước: LLM 3B chưa đủ tin cậy kể cả khi có đúng tài liệu. Bộ dò bịa số không bắt được bịa ngữ nghĩa (0 bịa số nhưng 5/20 bịa nội dung)."
+}

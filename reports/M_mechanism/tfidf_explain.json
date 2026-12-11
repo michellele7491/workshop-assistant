@@ -1,0 +1,107 @@
+{
+ "run": "T4_v4",
+ "n_sai_intent_ngoai_lop_an_toan": 98,
+ "cap_nham_nhieu_nhat": [
+  [
+   "hoi_dang_ky -> ho_tro_ky_thuat",
+   6
+  ],
+  [
+   "hoi_dang_ky -> hoi_hoc_phi",
+   5
+  ],
+  [
+   "gap_nguoi_phu_trach -> ho_tro_ky_thuat",
+   5
+  ],
+  [
+   "hoi_hoc_phi -> hoi_chuan_bi",
+   4
+  ],
+  [
+   "gap_nguoi_phu_trach -> cau_hoi_suc_khoe_ca_nhan",
+   3
+  ],
+  [
+   "ho_tro_ky_thuat -> cau_hoi_suc_khoe_ca_nhan",
+   3
+  ],
+  [
+   "hoi_dang_ky -> hoi_noi_dung",
+   3
+  ],
+  [
+   "cau_hoi_suc_khoe_ca_nhan -> hoi_noi_dung",
+   3
+  ]
+ ],
+ "loai_dac_trung_dong_gop_lon_nhat": {
+  "cặp từ": 26,
+  "chuỗi ký tự": 66,
+  "từ": 5
+ },
+ "tu_hay_keo_sai": [
+  [
+   "lien",
+   2
+  ],
+  [
+   "nang",
+   2
+  ],
+  [
+   "vien",
+   2
+  ],
+  [
+   "them",
+   1
+  ],
+  [
+   "lau",
+   1
+  ],
+  [
+   "team",
+   1
+  ],
+  [
+   "check",
+   1
+  ],
+  [
+   "giay",
+   1
+  ],
+  [
+   "pham",
+   1
+  ],
+  [
+   "tin",
+   1
+  ],
+  [
+   "phien",
+   1
+  ],
+  [
+   "thieu",
+   1
+  ],
+  [
+   "gioi",
+   1
+  ],
+  [
+   "lech",
+   1
+  ],
+  [
+   "chuong",
+   1
+  ]
+ ],
+ "ty_le_cosine_do_3_dac_trung_dau": 0.145,
+ "cosine_gan_nhat_p50": 0.284
+}

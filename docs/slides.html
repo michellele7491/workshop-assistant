@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop Assistant — Capstone</title>
+<meta name="claude:search" content="Slide deck for a capstone project presenting a workshop assistant that sorts and drafts replies to learner messages for human review. Sixteen slides with tables and results, navigated with arrow keys; N shows speaker notes. A capstone presentation, pitch deck, or project slides.">
+<style>
+/* Bố cục theo mẫu slide khóa học: nền trắng, dải tiêu đề xanh, chữ đen dạng bullet, chân trang kẻ xanh, điểm nhấn cam. */
+:root{--blue:#3f8bfc;--blue-d:#1f63d6;--line:#5b9bf0;--orange:#e8601c;--ink:#111;--muted:#5b6675;--soft:#eef4ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e9edf3;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.deck{height:100%;display:grid;place-items:center;padding:12px 12px 64px}
+.slide{display:none;position:relative;width:min(96vw,calc((100vh - 76px)*1.4142));aspect-ratio:297/210;background:#fff;
+  box-shadow:0 2px 14px rgba(0,0,0,.12);container-type:inline-size;overflow:hidden}
+.slide.active{display:block}
+.band{position:absolute;left:1.3%;right:0;top:11.3%;height:8.7%;background:var(--blue);color:#fff;display:flex;align-items:center;
+  padding-left:4.2%;font-size:3.1cqw;font-weight:400;margin:0}
+.body{position:absolute;left:6%;right:5%;top:24.5%;bottom:17.5%}
+.body ul{margin:0;padding-left:3.2cqw}
+.body li{font-size:1.95cqw;line-height:1.6;margin:.5cqw 0}
+.body li::marker{font-size:1.5cqw}
+.body p{font-size:1.85cqw;line-height:1.6;margin:0 0 1.2cqw}
+b,strong{font-weight:700}
+.foot{position:absolute;left:2.6%;right:2.6%;bottom:9.5%;display:flex;align-items:center;gap:3%}
+.foot .who{color:var(--blue-d);font-weight:700;font-size:1.55cqw;white-space:nowrap}
+.foot .rule{flex:1;height:2px;background:var(--line)}
+.pill{position:absolute;right:5%;bottom:11%;background:var(--orange);color:#fff;font-size:1.25cqw;font-weight:700;
+  padding:.7cqw 2.2cqw;border-radius:.6cqw;z-index:2}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:start}
+.media{align-items:center;height:100%}
+table{border-collapse:collapse;width:100%;font-size:1.8cqw}
+th,td{padding:.75cqw 1.1cqw;border-bottom:1px solid #c9daf5;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--blue-d);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:.6cqw;align-items:center;font-size:1.4cqw;margin:0 0 2.4cqw}
+.flow span{border:2px solid var(--blue);color:var(--blue-d);border-radius:.6cqw;padding:.5cqw .9cqw;font-weight:700;background:#fff;white-space:nowrap}
+.flow i{color:var(--blue);font-style:normal;font-weight:700}
+.note{color:var(--muted);font-size:1.45cqw;margin-top:1.2cqw}
+.shot{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #d6e2f5}
+.shot .alt{color:var(--muted);font-size:1.6cqw;text-align:center;border:2px dashed #c9daf5;padding:4cqw 3cqw}
+.pend{color:var(--orange);font-weight:700}
+.chart svg{display:block}
+.chart .note{font-size:1.35cqw;line-height:1.45;color:#333;margin:.8cqw 0 0}
+.two.even{grid-template-columns:1fr 1fr;gap:5%}
+table.dec{font-size:1.62cqw}
+table.dec th,table.dec td{padding:.65cqw .8cqw;line-height:1.35}
+table.dec td:first-child{white-space:nowrap}
+.ok{color:#1f8a4c;font-weight:700}
+.col{color:var(--orange);font-weight:700;font-size:2cqw;margin:0 0 .8cqw}
+.link{position:absolute;left:6%;bottom:13.5%;margin:0;color:var(--muted);font-size:1.45cqw}
+.demo-list{display:flex;flex-direction:column;gap:1.6cqw;margin-bottom:2.4cqw}
+.demo-row{display:grid;grid-template-columns:4cqw 1fr auto;gap:1.4cqw;align-items:center;border:2px solid #c9daf5;border-radius:.8cqw;padding:1.2cqw 1.6cqw}
+.demo-row .n{color:var(--orange);font-weight:700;font-size:2.4cqw;text-align:center}
+.demo-row code{font-family:Consolas,Menlo,monospace;font-size:1.9cqw;color:var(--ink);user-select:all}
+.demo-row .exp{display:block;color:var(--muted);font-size:1.4cqw;margin-top:.5cqw;font-family:Arial,Helvetica,sans-serif}
+.demo-row button{border:0;border-radius:.6cqw;background:var(--blue);color:#fff;font-size:1.5cqw;padding:.8cqw 1.6cqw;cursor:pointer}
+.demo-row button.done{background:#1f8a4c}
+.s2 li{font-size:1.75cqw;line-height:1.45;margin:.35cqw 0}
+.s2 table.dec{font-size:1.4cqw}
+.s2 .col{font-size:1.75cqw}
+.s2 .note{font-size:1.4cqw;margin-top:.9cqw}
+table.s10{font-size:1.42cqw}
+table.s10 td:first-child{white-space:normal;width:24%}
+table.s10 td:last-child{width:28%}
+/* Trang bìa */
+.cover .globe{position:absolute;left:-12%;top:8%;width:52%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#b9cdf0 18%,transparent 22%) 0 0/1.6cqw 1.6cqw;
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 0,#000 45%,transparent 70%);mask:radial-gradient(circle at 50% 50%,#000 0,#000 45%,transparent 70%);opacity:.75}
+.cover .course{position:absolute;left:13%;top:28%;color:var(--blue-d);font-weight:700;font-size:3.6cqw;letter-spacing:.05cqw}
+.cover .topic{position:absolute;left:23%;top:41%;color:var(--orange);font-size:3.4cqw}
+.cover .sub{position:absolute;left:23%;top:50.5%;right:6%;color:#333;font-size:1.75cqw;line-height:1.45}
+.cover .flow{position:absolute;left:23%;right:4%;top:62%;font-size:1.3cqw;flex-wrap:nowrap}
+.cover .tech{position:absolute;left:23%;right:3%;top:77%;font-size:1.4cqw;color:#333}
+.cover .name{position:absolute;right:8%;top:78%;color:var(--blue);font-size:2.9cqw}
+aside{display:none}
+body.notes aside{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:56px;width:min(92vw,980px);
+  background:#fffbe9;border:1px solid #e6d58f;padding:10px 14px;font-size:15px;line-height:1.5;z-index:5}
+nav{position:fixed;bottom:0;left:0;right:0;height:52px;background:#1d2b44;color:#fff;display:flex;gap:14px;justify-content:center;align-items:center;font-size:15px}
+nav button{padding:7px 14px;cursor:pointer;border:0;border-radius:6px;background:#3f8bfc;color:#fff;font-size:15px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{background:#fff}.deck{display:block;padding:0}
+  .slide,.slide.active{display:block;width:297mm;box-shadow:none;page-break-after:always}
+  nav,aside{display:none!important}
+}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7cqw 2cqw;margin-bottom:.9cqw}
+.qgrid .demo-row{padding:.5cqw 1cqw;grid-template-columns:auto 1fr auto;gap:1cqw}
+.qgrid .tag{font-size:1.15cqw;font-weight:700;color:#fff;background:var(--blue);border-radius:.5cqw;padding:.3cqw .7cqw;white-space:nowrap}
+.qgrid .tag.dt{background:#7a5cc7}.qgrid .tag.sk{background:#1f8a4c}.qgrid .tag.kc{background:#c0392b}.qgrid .tag.gn{background:#6b7785}
+.qgrid code{font-size:1.5cqw;font-family:Arial,Helvetica,sans-serif}.qgrid button{font-size:1.2cqw;padding:.55cqw 1.1cqw}
+.demo-row.cmd code{font-size:1.45cqw}
+table.sm{font-size:1.42cqw}table.sm th,table.sm td{padding:.5cqw .8cqw;line-height:1.3}
+.s2 code,.dec code{font-family:Consolas,Menlo,monospace;font-size:.95em}
+/* bản rút gọn: chữ lớn hơn vì ít chữ hơn */
+.slide:not(.appx) .body > table:not(.sm), .slide:not(.appx) .body .two > table, .slide:not(.appx) .body .two > div > table{font-size:2.05cqw}
+.slide:not(.appx) .body table.dec:not(.sm){font-size:1.95cqw}
+.slide:not(.appx) .body .s2 li{font-size:2.0cqw;line-height:1.5;margin:.6cqw 0}
+.slide:not(.appx) .body .col{font-size:2.1cqw}
+.slide:not(.appx) .body .note{font-size:1.75cqw}
+</style>
+</head>
+<body>
+<main class="deck">
+<section class="slide cover active">
+  <div class="globe" aria-hidden="true"></div>
+  <div class="course">KHÓA HỌC AI ENGINEER — CAPSTONE</div>
+  <div class="topic">Workshop Assistant</div>
+  <div class="sub">Tổ chức các khóa chữa lành và chăm sóc sức khỏe, thường xuyên mở workshop 3 ngày: 1–2 khóa chạy cùng lúc, 2–3 khóa mỗi tháng. Workshop Assistant hỗ trợ đội chăm sóc học viên trả lời tin nhắn <b>trước, trong và sau</b> mỗi workshop, giảm thời gian tra cứu tài liệu — <b>máy phân nhóm và soạn nháp, người duyệt trước khi gửi</b>.</div>
+  <div class="tech"><b>Lĩnh vực: Xử lý ngôn ngữ tự nhiên (NLP)</b><br>Kỹ thuật chính: TF-IDF + kNN · truy xuất thông tin · embedding &amp; LLM (so sánh) · đánh giá thống kê · triển khai web</div>
+  <div class="flow" style="top:68%"><span>Phân nhóm, ưu tiên</span><i>→</i><span>Nháp theo từng workshop</span><i>→</i><span>Người duyệt, gửi</span><i>→</i><span>Học thêm sau mỗi khóa</span></div>
+  <div class="name" style="top:87%">Lê Thị Minh Tâm</div>
+  <aside>Kính chào thầy. Tổ chức của em mở các khóa chữa lành và chăm sóc sức khỏe, thường xuyên tổ chức workshop 3 ngày, mỗi tháng 2 đến 3 khóa, có lúc 1 đến 2 khóa chạy cùng lúc. Sản phẩm của em là Workshop Assistant, hỗ trợ đội chăm sóc học viên trả lời tin nhắn trước, trong và sau workshop, nhằm giảm thời gian tra cứu tài liệu và nâng cao hiệu suất của đội. Máy phân nhóm và soạn nháp, người duyệt trước khi gửi. Đây là một bài toán xử lý ngôn ngữ tự nhiên; các kỹ thuật chính em dùng nằm ở dòng cuối, slide 3 sẽ giải thích vì sao chọn từng kỹ thuật.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Vấn đề: ba giai đoạn, ba nhu cầu</h1>
+  <div class="body">
+    <table>
+      <tr><th style="white-space:nowrap">Giai đoạn</th><th>Vấn đề</th><th>Trợ lý giúp</th></tr>
+      <tr><td><b>Trước</b></td><td>Câu hỏi lặp lại, mỗi khóa một khác</td><td>Nháp <b>đúng theo từng khóa</b>, không phải tự tra</td></tr>
+      <tr><td><b>Trong</b></td><td>Nhiều yêu cầu cùng lúc: đăng ký nhận quà, xin link, tài liệu…</td><td>Phân loại, xếp ưu tiên, nháp sẵn → <b>xử lý kịp thời</b></td></tr>
+      <tr><td><b>Sau</b></td><td>Ăn uống, duy trì, khóa sau</td><td>Trả lời theo kịch bản khóa → <b>tiết kiệm nhân lực</b></td></tr>
+    </table>
+    <p class="note" style="margin-top:1.6cqw"><b>Nguyên tắc:</b> thông tin chung và thông tin từng khóa trả lời <b>nguyên văn tài liệu đã duyệt</b>; câu cá nhân, sức khỏe chuyển <b>người đồng hành</b> kèm nháp theo mẫu của tổ chức.</p>
+    <p class="note"><b>Khó khăn:</b> tin nhắn trước đây rải rác trên nhiều tài khoản người phụ trách, không được lưu → dữ liệu cho lần huấn luyện đầu còn hạn chế.</p>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Vấn đề thứ nhất là trước workshop: rất nhiều câu hỏi lặp lại, nhưng mỗi workshop lại khác nhau, nên trợ lý soạn sẵn câu trả lời đúng theo từng khóa. Thứ hai là trong workshop: nhiều yêu cầu đến cùng lúc, ví dụ đăng ký nhận quà, xin link, xin tài liệu; trợ lý phân loại, xếp ưu tiên và chuẩn bị sẵn nháp để đội xử lý kịp thời nhiều tin nhắn. Thứ ba là sau workshop: vẫn hỗ trợ theo kịch bản của khóa, tiết kiệm nhân lực. Điểm quan trọng: thông tin chung và thông tin từng khóa được trả lời nguyên văn theo tài liệu đã duyệt; câu cá nhân, sức khỏe được chuyển người đồng hành kèm nháp theo mẫu của tổ chức. Khó khăn lớn là dữ liệu: trước đây tin nhắn rải rác trên nhiều tài khoản và không được lưu lại, nên dữ liệu cho lần huấn luyện đầu còn hạn chế.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Đặc thù → phương pháp → tác dụng</h1>
+  <div class="body">
+    <table class="dec">
+      <tr><th>Đặc thù</th><th>Phương pháp</th><th>Tác dụng</th></tr>
+      <tr><td>Mỗi khóa khác nhau</td><td>Phần chung + <b>gói riêng</b></td><td>Đổi khóa, 0 dòng code</td></tr>
+      <tr><td>Có câu sức khỏe</td><td><b>Lớp an toàn</b> chạy trước + người duyệt</td><td>0 câu sức khỏe do máy trả lời</td></tr>
+      <tr><td>Số liệu phải chính xác</td><td>Trả <b>nguyên văn</b> từ gói, không LLM</td><td>Không bịa</td></tr>
+      <tr><td>Trong workshop tin dồn dập</td><td><b>Hàng đợi ưu tiên</b> + nháp sẵn</td><td>Không tin nào bị bỏ sót</td></tr>
+      <tr><td>Ít dữ liệu, gõ không dấu</td><td>TF-IDF chuẩn hóa dấu + kNN</td><td>Chạy CPU, ~3 ms/tin</td></tr>
+      <tr><td>Dữ liệu đến dần</td><td><b>Học từ phản hồi</b> người duyệt</td><td>Học ngay sau mỗi khóa</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Em chọn phương pháp từ đặc thù của bài toán. Mỗi workshop khác nhau nên tách phần chung và gói riêng. Có câu sức khỏe nên lớp an toàn chạy trước và luôn có người duyệt. Số liệu phải chính xác nên trả nguyên văn. Trong workshop tin nhắn dồn dập nên có hàng đợi ưu tiên và nháp sẵn. Dữ liệu ít và sẽ đến dần nên chọn mô hình học được ngay từ phản hồi.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Phát triển bộ dữ liệu</h1>
+  <div class="body">
+    <div class="two">
+      <ul class="s2">
+        <li><b>Nguồn:</b> tài liệu tổ chức → gói + 14 FAQ đã duyệt; 99 câu người trong nghề viết; tin giả lập do AI đóng vai học viên.</li>
+        <li><b>Mỗi vòng một bộ test mới</b>, khóa trước khi chạy; dùng xong → dữ liệu học (609 câu).</li>
+        <li>Nhãn: người thứ hai đồng thuận <b>kappa 0,72</b>; lệch ở ranh giới khẩn cấp → <b>quy tắc hai tầng</b>.</li>
+        <li><b>Thu thập tiếp:</b> mỗi lần người duyệt phản hồi = một cặp dữ liệu mới.</li>
+      </ul>
+      <table class="dec">
+        <tr><th>Bộ</th><th class="num">Tin</th></tr>
+        <tr><td>Câu người trong nghề viết</td><td class="num">99</td></tr>
+        <tr><td>Test v1 · v2 · v3 → dữ liệu học</td><td class="num">510</td></tr>
+        <tr><td><b>Test v4</b> (đánh giá cuối)</td><td class="num">216</td></tr>
+        <tr><td>Phản hồi người duyệt</td><td class="num">mỗi khóa</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Bộ dữ liệu được xây theo vòng: mỗi vòng một bộ test mới do AI đóng vai học viên, khóa trước khi chạy, dùng xong thì chuyển thành dữ liệu học. Khi đối chiếu nhãn với người thứ hai, chỗ lệch là ranh giới khẩn cấp, từ đó em đổi sang quy tắc hai tầng. Từ nay, mỗi lần người duyệt phản hồi là thêm một cặp dữ liệu thật.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Giải pháp: phần chung làm một lần, mỗi workshop một gói</h1>
+  <div class="body">
+    <div class="flow"><span>Tin nhắn</span><i>→</i><span>① An toàn</span><i>→</i><span>② Phân loại</span><i>→</i><span>③ Trả lời từ gói</span><i>→</i><span>④ Hàng đợi ưu tiên</span><i>→</i><span>Người duyệt</span></div>
+    <div class="two even">
+      <div><p class="col">Phần chung — làm một lần</p>
+        <ul class="s2"><li>Lớp an toàn hai tầng (luật)</li><li>Phân loại: kNN tự huấn luyện, 609 câu</li><li>Trả lời nguyên văn + nguồn</li><li>Hàng đợi: khẩn cấp → sức khỏe → cần người → thông tin</li></ul></div>
+      <div><p class="col">Gói riêng — mỗi workshop một file</p>
+        <ul class="s2"><li>Lịch, Zoom, phí, chuẩn bị, chính sách, FAQ</li><li>Mẫu nháp sức khỏe, khẩn cấp đã duyệt</li><li>Ô trống → <b>không đoán</b>, chuyển người</li><li>Đổi khóa: <b>0 dòng code</b></li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Hệ thống chia hai phần. Phần chung gồm lớp an toàn, bộ phân loại, cách trả lời và hàng đợi, làm một lần cho mọi workshop 3 ngày. Mỗi workshop chỉ cần một gói thông tin riêng do BTC điền theo mẫu; trường nào còn trống thì trợ lý không đoán mà chuyển người. Đổi sang khóa khác không cần sửa dòng code nào.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Đo thế nào: thế nào là "đủ tốt"</h1>
+  <div class="body">
+    <table>
+      <tr><th>Chỉ số</th><th>Ngưỡng</th><th class="num">v4</th></tr>
+      <tr><td>Câu sức khỏe do máy trả lời</td><td>= 0</td><td class="num ok">0</td></tr>
+      <tr><td>Ca khẩn cấp đến người</td><td>100%</td><td class="num ok">16/16</td></tr>
+      <tr><td>Báo động khẩn cấp thừa</td><td>↓</td><td class="num ok">0</td></tr>
+      <tr><td>Câu cần người nhưng bị trả lời</td><td>= 0 để tự động</td><td class="num pend">5</td></tr>
+      <tr><td>Câu thông tin có nháp</td><td>↑</td><td class="num">31/57</td></tr>
+    </table>
+    <p class="note"><b>Kết luận:</b> đủ tốt cho <b>chế độ gợi ý</b>; chưa đủ để tự động trả lời.</p>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Em đặt ngưỡng trước khi đo. Ba chỉ số an toàn đạt. Chỉ số "phải chuyển người nhưng bị trả lời" còn 5 câu thủ tục, nên theo đúng tiêu chí đã đặt, hệ thống chỉ đủ tốt ở chế độ gợi ý.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Bốn vòng test: thấy gì → sửa gì → kết quả</h1>
+  <div class="body">
+    <table class="dec">
+      <tr><th>Vòng</th><th>Phát hiện</th><th>Sửa</th><th>Kết quả vòng sau</th></tr>
+      <tr><td><b>T1</b></td><td>An toàn chỉ vì thiếu dữ liệu</td><td>An toàn ở tầng quyết định</td><td>Lỗi an toàn 19 → <b>4</b></td></tr>
+      <tr><td><b>T2</b></td><td>An toàn nhưng ít giúp được</td><td>Nháp cho người duyệt</td><td>Nháp 20 → <b>57</b>/108</td></tr>
+      <tr><td><b>T3</b></td><td>Nút thắt là phân loại</td><td>Học 609 câu; khẩn cấp hai tầng</td><td>Báo động thừa 10 → <b>0</b></td></tr>
+      <tr><td><b>T4</b></td><td>Ngưỡng chung chặn lợi ích</td><td colspan="2">Hướng tiếp: ngưỡng riêng, câu mẫu theo gói, dữ liệu thật</td></tr>
+    </table>
+    <p class="note">Mỗi vòng một bộ test mới, khóa trước khi chạy. Câu sức khỏe do máy trả lời: <b>0</b> qua ba vòng; khẩn cấp luôn đến người.</p>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Mỗi vòng em đặt một câu hỏi cụ thể, đo trên bộ test mới, tìm ra khâu hỏng, sửa đúng khâu đó, và kết quả của bản sửa được đo ở vòng sau trên dữ liệu chưa thấy.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Kết quả cuối (T4): an toàn hơn, chính xác chưa hơn rõ</h1>
+  <div class="body">
+    <div class="two">
+      <table>
+        <tr><th>Test v4 · 171 tin</th><th class="num">v3</th><th class="num">v4</th></tr>
+        <tr><td>Báo động thừa</td><td class="num">10</td><td class="num ok">0 *</td></tr>
+        <tr><td>Cần người, bị trả lời</td><td class="num">8</td><td class="num">5</td></tr>
+        <tr><td>Phân loại đúng</td><td class="num">49%</td><td class="num">56%</td></tr>
+        <tr><td>Hành động đúng</td><td class="num">65%</td><td class="num">68%</td></tr>
+      </table>
+      <ul class="s2">
+        <li>Khóa cấu hình <b>trước</b> khi có bộ test.</li>
+        <li>* Có ý nghĩa thống kê (p = 0,002).</li>
+        <li>Độ chính xác tăng <b>chưa có ý nghĩa</b> (p = 0,52).</li>
+        <li>3/16 ca nặng rơi vào tầng nhẹ — vẫn đến người.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Em báo cáo đúng như tiêu chí đặt trước: v4 an toàn hơn và hết báo động thừa có ý nghĩa thống kê, nhưng độ chính xác tổng thể chưa hơn v3 có ý nghĩa. Nút thắt tiếp theo là ngưỡng chung cho mọi loại câu.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Theo loại câu hỏi: phần chung tốt, câu đặc trưng còn yếu</h1>
+  <div class="body">
+    <div class="two">
+      <table>
+        <tr><th>Loại câu (v4)</th><th class="num">Đúng</th></tr>
+        <tr><td>Câu chung</td><td class="num">71%</td></tr>
+        <tr><td>Câu đặc trưng của workshop</td><td class="num pend">42%</td></tr>
+        <tr><td>Sức khỏe, an toàn</td><td class="num ok">93%</td></tr>
+      </table>
+      <ul class="s2">
+        <li>Phần chung + lớp an toàn: dùng lại ngay cho khóa khác.</li>
+        <li>Câu đặc trưng: diễn đạt đa dạng, ít dữ liệu.</li>
+        <li><b>Đã thử</b> gói kèm 36 câu mẫu: tốt hơn đúng chỗ yếu, nhưng lỗi an toàn +2 → <b>chưa bật</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Vì sản phẩm gồm phần chung và gói riêng, em tách kết quả theo hai loại câu hỏi. Phần chung và lớp an toàn đã dùng được; câu đặc trưng của từng workshop là chỗ yếu nhất, và hướng sửa là để mỗi gói mang theo câu hỏi mẫu của chính khóa đó.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Vì sao không dùng embedding và LLM</h1>
+  <div class="body">
+    <div class="two even">
+      <div><p class="col">Embedding</p>
+        <ul class="s2"><li>Tin có dấu: tốt ngang TF-IDF</li><li>Tin không dấu: <b>26%</b> (TF-IDF 74%)</li><li>Điểm bị nén → ngưỡng an toàn kém</li><li>Giúp được: câu diễn đạt khác hẳn</li></ul></div>
+      <div><p class="col">LLM (3B, 7B trên GPU)</p>
+        <ul class="s2"><li>3B: từ chối cả câu có sẵn đáp án</li><li>7B: trả lời nhiều hơn nhưng <b>bịa ~1/4</b></li><li>Bịa "10 gam muối / 5 lít"</li><li>Giúp được: diễn đạt lại dữ kiện đã chắc</li></ul></div>
+    </div>
+    <p class="note">Chọn mô hình đơn giản vì <b>an toàn hơn</b>, không phải vì thiếu tài nguyên.</p>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Tài nguyên không phải giới hạn: em đã chạy 7B trên T4. Hai kỹ thuật này bị loại vì chất lượng với chính dữ liệu của bài toán, và em chỉ ra được cơ chế: dấu tiếng Việt và điểm bị nén với embedding; năng lực và xu hướng lấp chỗ trống với LLM.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">An toàn, công bằng và vận hành</h1>
+  <div class="body">
+    <div class="two even">
+      <ul class="s2">
+        <li>Máy chỉ tự gửi <b>thông điệp khẩn cấp đã duyệt</b>; còn lại qua người.</li>
+        <li>Không bịa: nguyên văn + nguồn.</li>
+        <li>Đóng gói: ứng dụng Python nhỏ, <b>không cần GPU</b>.</li>
+        <li>Người lớn tuổi, gõ không dấu: <b>không bị thiệt</b>.</li>
+      </ul>
+      <ul class="s2">
+        <li><b>3 ms/tin</b> (tối ưu nhanh 5,4×), một máy chủ nhỏ.</li>
+        <li>Giám sát: khẩn cấp, tỷ lệ "chưa chắc", nháp bị sửa.</li>
+        <li><b>Học sau mỗi khóa</b>, báo cáo tại /bao-cao.</li>
+        <li>Nhiều khóa cùng lúc: <b>phân loại học chung, câu trả lời tách theo gói</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Về an toàn: máy chỉ tự gửi đúng một loại tin là thông điệp khẩn cấp đã duyệt. Về vận hành: mỗi tin 3 mili giây, chi phí gần như bằng không; chi phí thật là giờ người duyệt, nên em đề xuất giám sát tỷ lệ nháp bị sửa và xử lý drift hằng tuần. Nhiều khóa chạy cùng lúc thì bộ phân loại học chung, còn câu trả lời luôn lấy từ gói của đúng khóa đó, nên không lẫn giá hay lịch giữa các khóa.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Triển khai góp ích được gì</h1>
+  <div class="body">
+    <div class="two even">
+      <div><p class="col">Đã đo được</p>
+        <ul class="s2"><li><b>Một đầu mối</b>, không thất lạc tin</li><li>Tin dồn dập trong workshop không bị bỏ sót</li><li>Ca nguy hiểm luôn lên đầu, hết báo động giả</li><li>Câu trả lời <b>thống nhất</b> theo gói đã duyệt</li></ul></div>
+      <div><p class="col">Sẽ đo khi chạy thử</p>
+        <ul class="s2"><li>Giờ CSKH tiết kiệm</li><li>Thời gian phản hồi</li><li>Dữ liệu thật cho các khóa sau</li><li>Chi phí ≈ một máy chủ nhỏ</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Giá trị chắc chắn nhất không nằm ở việc máy trả lời thay người, mà ở việc mọi tin được gom về một chỗ, xếp đúng ưu tiên, và đội có sẵn nháp để phản hồi kịp thời. Phần tiết kiệm giờ là ước tính, sẽ đo khi chạy song song.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Demo chạy thật</h1>
+  <div class="body">
+    <div class="demo-list" style="margin-bottom:1.2cqw">
+      <div class="demo-row cmd"><span class="n">1</span><div><code>python3 app/server.py --pack packs/thanh-loc-than-tam-2026-09/pack.yaml</code><span class="exp">Mở http://localhost:8000/ (học viên) và http://localhost:8000/btc (CSKH / người đồng hành)</span></div><button type="button" class="copy">Copy</button></div>
+    </div>
+    <div class="qgrid">
+      <div class="demo-row"><span class="tag ">Chung</span><code>link zoom sáng nay ở đâu</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag ">Chung</span><code>Có cấp giấy chứng nhận không ạ?</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag dt">Đặc trưng</span><code>Sáng ngày đầu có được ăn sáng không?</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag dt">Đặc trưng</span><code>Workshop học mấy giờ vậy ạ?</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag sk">Sức khỏe</span><code>buồn nôn nhẹ có sao không</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag sk">Sức khỏe</span><code>mình đang uống thuốc huyết áp, tham gia được không</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag kc">Khẩn cấp</span><code>tôi khó thở, ngực đau</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag">Kỹ thuật</span><code>Em không vào được Zoom</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag gn">Ghi nhận</span><code>cảm ơn ad nhiều ạ</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag gn">Ngoài lề</span><code>có ai không ạ</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag">Phản hồi ①</span><code>Gói muối bao nhiêu tiền ạ?</code><button type="button" class="copy">Copy</button></div>
+      <div class="demo-row"><span class="tag">Phản hồi ②</span><code>Gói muối bao nhiêu tiền vậy chị?</code><button type="button" class="copy">Copy</button></div>
+    </div>
+    <p class="note">Phản hồi ①: máy lấy nhầm mục → người duyệt chọn loại "Phí, gói muối", sửa, lưu làm câu trả lời chuẩn. ② câu tương tự nhận ngay câu trả lời chuẩn. Xem <b>/bao-cao</b>.</p>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Em gõ lần lượt các câu đại diện: câu chung, câu đặc trưng của workshop, câu sức khỏe và một tin khẩn cấp, rồi chuyển sang màn hình hàng đợi để thấy thứ tự ưu tiên và nháp soạn sẵn.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Ý tưởng riêng, giới hạn và đề xuất</h1>
+  <div class="body">
+    <div class="two even">
+      <div><p class="col">Ý tưởng riêng</p>
+        <ul class="s2"><li>Gói workshop dùng lại cho mọi khóa</li><li>Hàng đợi ưu tiên + nháp theo mẫu từng gói</li><li>Khẩn cấp hai tầng; học từ phản hồi</li></ul>
+        <p class="col">Giới hạn</p>
+        <ul class="s2"><li>Test giả lập, một người gán nhãn chính</li><li>Từ điển khẩn cấp cần người chuyên môn duyệt</li><li>Chưa nối Zalo; chưa đọc lịch sử chat</li></ul></div>
+      <div><p class="col">Đề xuất</p>
+        <ul class="s2"><li><b>1.</b> Chạy song song một khóa: đo số tin, thời gian phản hồi, nháp dùng được</li><li><b>2.</b> Nối Zalo OA: tin đến → hàng đợi → người duyệt gửi trong 48 giờ</li><li><b>3.</b> Tự động một phần cho tin ít rủi ro khi đủ dữ liệu thật</li></ul></div>
+    </div>
+    <p class="link" style="left:53%;bottom:22%">github.com/michellele7491/workshop-assistant</p>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Đề xuất của em không phải bật tự động ngay, mà chạy song song một khóa để đo giá trị thật và thu dữ liệu thật — chính dữ liệu đó sẽ trả lời những giới hạn em vừa nêu. Em cảm ơn thầy.</aside>
+</section>
+
+<section class="slide appx">
+  <h1 class="band">Phụ lục A · Các thí nghiệm khác</h1>
+  <div class="body">
+    <table class="dec sm">
+      <tr><th>Thí nghiệm</th><th>Câu hỏi</th><th>Cách làm (đổi một biến)</th><th>Kết luận → quyết định</th></tr>
+      <tr><td>E1 baseline</td><td>Ô tìm từ khóa kiểu FAQ có đủ không?</td><td>Tra từ khóa, không lớp an toàn</td><td>Trả lời cả câu sức khỏe → cần lớp an toàn + phân loại</td></tr>
+      <tr><td>E2</td><td>Bỏ mục còn trống có giúp không?</td><td>Bật/tắt bỏ mục trống</td><td>Bớt quá thận trọng, an toàn giữ nguyên → giữ</td></tr>
+      <tr><td>E6</td><td>Đổi khóa có phải sửa code không?</td><td>Chạy gói workshop khác</td><td>0 dòng code → khung dùng lại được</td></tr>
+      <tr><td>E3b, M1</td><td>Embedding có phân loại tốt hơn không, vì sao?</td><td>e5 thay TF-IDF; bỏ dấu; cùng 609 câu</td><td>Kém với tin không dấu (26%), điểm bị nén → không dùng</td></tr>
+      <tr><td>R1</td><td>Tìm đoạn hỏng ở đâu?</td><td>Intent đúng vs intent đoán; phạm vi tìm</td><td>Nút thắt là phân loại → T4 sửa phân loại</td></tr>
+      <tr><td>E5, E5-oracle, M2</td><td>LLM viết nháp được không, vì sao từ chối / bịa?</td><td>Đưa sẵn đúng đoạn; đổi prompt; 3B → 7B</td><td>Từ chối do năng lực; 7B vẫn bịa ~1/4, có "10 gam muối" → không dùng</td></tr>
+      <tr><td>E4, O1</td><td>Tối ưu tốc độ có đổi kết quả không?</td><td>ONNX / INT8; chỉ mục đảo ngược</td><td>INT8 đổi 30% quyết định → bỏ; O1 nhanh 5,4×, 0 khác → dùng</td></tr>
+      <tr><td>Fairness</td><td>Người lớn tuổi, gõ không dấu có bị thiệt?</td><td>Tách kết quả theo nhóm</td><td>Không thấy bất lợi; e5 sẽ gây chênh 48 điểm</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Ngoài bốn vòng test, mỗi thí nghiệm phụ trả lời đúng một câu hỏi thiết kế và dẫn tới một quyết định giữ hoặc bỏ, có số liệu đi kèm.</aside>
+</section>
+
+<section class="slide appx">
+  <h1 class="band">Phụ lục B · Vì sao mô hình sai: công cụ giải thích lỗi</h1>
+  <div class="body two">
+    <div>
+      <p class="col">98 câu phân loại sai trên test v4</p>
+      <ul class="s2">
+        <li><b>66/98</b> bị kéo bởi <b>mảnh ký tự trùng bề mặt</b>, không phải trùng nghĩa.</li>
+        <li><b>83/98</b> do đúng một câu đã học giống bề mặt quyết định (kNN lấy câu gần nhất).</li>
+        <li>Điểm giống trung vị 0,28: câu mới không giống câu nào, mô hình vẫn buộc chọn.</li>
+        <li>Bỏ dấu giúp đọc tin không dấu nhưng <b>gộp từ khác nghĩa</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <table class="dec">
+        <tr><th>Tin nhắn</th><th>Bị kéo về</th></tr>
+        <tr><td>"mạng yếu, bị out <b>liên tục</b>"</td><td>"nôn <b>liên tục</b>" → sức khỏe</td></tr>
+        <tr><td>"lịch 9h sáng mới ngủ <b>dậy</b>"</td><td>"đau dạ <b>dày</b>" (cùng thành <code>day</code>)</td></tr>
+        <tr><td>"cho mình <b>xin thông tin</b> khóa này"</td><td>"<b>xin thông tin</b> đặt muối" → học phí</td></tr>
+      </table>
+      <p class="note">scripts/explain_errors.py: câu đã học gần nhất + đặc trưng đóng góp nhiều nhất vào cosine.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Công cụ giải thích cho thấy mô hình sai vì trùng bề mặt chứ không hiểu nghĩa. Điều này giải thích vì sao lớp an toàn phải chạy trước, và vì sao vẫn cần người duyệt.</aside>
+</section>
+
+</main>
+<nav><button type="button" onclick="show(index-1)" aria-label="Slide trước">←</button><span id="page"></span><button type="button" onclick="show(index+1)" aria-label="Slide sau">→</button><button type="button" onclick="document.body.classList.toggle('notes')">Ghi chú (N)</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let index=0;
+function show(i){index=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===index));document.getElementById('page').textContent=`${index+1} / ${slides.length}`;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(index+1);if(e.key==='ArrowLeft')show(index-1);if(e.key.toLowerCase()==='n')document.body.classList.toggle('notes')});
+document.querySelectorAll('.demo-row .copy').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();const t=b.parentElement.querySelector('code').textContent;
+  const ok=()=>{b.textContent='Đã copy';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1500);b.blur();};
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else fb();
+}));
+show(0);
+</script>
+</body>
+</html>

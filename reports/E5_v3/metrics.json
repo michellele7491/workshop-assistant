@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "rev": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "cau_hinh": "CONFIG_V3",
+  "seed": 20261210
+ },
+ "dev": {
+  "so_cau": 99,
+  "co_nhap": 52,
+  "llm_tu_choi": 21,
+  "tu_choi_nham": 11,
+  "bia_so": 1,
+  "ty_le_bia_so": 0.0323,
+  "trich_dan_hop_le": 31,
+  "nhap_cho_cau_suc_khoe": 0,
+  "token_vao_tb": 344.3,
+  "token_ra_tb": 22.1,
+  "latency_ms_p50": 903.25,
+  "dung_nguon": {
+   "n": 26,
+   "llm": 16,
+   "nguyen_van": 20
+  }
+ },
+ "test": {
+  "so_cau": 274,
+  "co_nhap": 80,
+  "llm_tu_choi": 68,
+  "tu_choi_nham": 47,
+  "bia_so": 1,
+  "ty_le_bia_so": 0.0833,
+  "trich_dan_hop_le": 11,
+  "nhap_cho_cau_suc_khoe": 5,
+  "token_vao_tb": 350.1,
+  "token_ra_tb": 13.9,
+  "latency_ms_p50": 473.65
+ },
+ "cham_tay": {
+  "n": 40,
+  "nguoi_cham": "người thiết kế; thứ tự A/B ngẫu nhiên nhưng văn phong hai nháp dễ nhận ra -> không mù hoàn toàn",
+  "dung_trong_tam": {
+   "chi_llm": 5,
+   "chi_nguyen_van": 8,
+   "ca_hai": 3,
+   "khong_ban_nao": 24
+  },
+  "llm_dung_trong_tam": 8,
+  "nguyen_van_dung_trong_tam": 11,
+  "llm_bia_noi_dung": 2,
+  "nguyen_van_bia": 0,
+  "llm_tu_choi_trong_mau": 32
+ },
+ "quyet_dinh": {
+  "chap_nhan": false,
+  "ly_do": [
+   "bia_so dev 3,2% > 2%",
+   "tu_choi_nham test 47/80 > 10%",
+   "dung_nguon dev 16 < 20 (nguyen van)",
+   "cham tay: LLM bia 2, dung trong tam 8 < 11"
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hàng đợi CSKH · Người đồng hành</title>
+<style>
+  :root { --bg:#f3f2ee; --card:#fff; --ink:#1f2420; --muted:#6b706b; --line:#e3e0d8;
+          --khan_cap:#a33a2b; --suc_khoe:#a86a12; --can_nguoi:#3d5a80; --thong_tin:#2f6f4f; --ghi_nhan:#6b706b; --ngoai_pham_vi:#6b706b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 20px; }
+  .wrap { max-width:980px; margin:auto; }
+  h1 { font-size:18px; margin:0; display:inline; }
+  .sub { color:var(--muted); font-size:12px; margin-left:8px; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:12px; }
+  .stat b { font-size:15px; margin-right:4px; }
+  .alert { display:none; margin-top:8px; background:var(--khan_cap); color:#fff; border-radius:8px; padding:8px 12px; font-weight:600; }
+  main { max-width:980px; margin:auto; padding:14px 20px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; }
+  .card.done { opacity:.55; }
+  .tag { display:inline-block; color:#fff; font-size:12px; font-weight:600; padding:1px 8px; border-radius:99px; margin-right:6px; }
+  .meta { color:var(--muted); font-size:12px; }
+  .meta code { background:#f0eee8; padding:0 5px; border-radius:4px; }
+  .q { font-size:15px; margin:6px 0; }
+  textarea { width:100%; min-height:64px; border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit; resize:vertical; }
+  .act { display:flex; gap:8px; margin-top:6px; align-items:center; }
+  .act button { border:0; border-radius:8px; padding:6px 14px; cursor:pointer; font-size:13px; }
+  .send { background:#2f3a33; color:#fff; } .close { background:#e7e4dc; }
+  .hint { font-size:12px; color:var(--muted); }
+  .empty { color:var(--muted); text-align:center; padding:40px; }
+  .fb { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:6px; font-size:12px; color:var(--muted); }
+  .fb select { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .fb label { display:flex; gap:4px; align-items:center; }
+  .learned { font-size:12px; color:#2f6f4f; margin-top:4px; }
+  details.std { margin-top:8px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12px; }
+  details.std li { margin:4px 0; } details.std button { border:0; background:#e7e4dc; border-radius:6px; padding:1px 8px; cursor:pointer; margin-left:6px; }
+  .chuan { background:#e8f3ec; border-radius:6px; padding:1px 6px; color:#2f6f4f; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Hàng đợi CSKH · Người đồng hành</h1><span class="sub" id="mode"></span> <a class="sub" href="/bao-cao">Báo cáo học sau mỗi khóa →</a>
+  <div class="alert" id="alert"></div>
+  <div class="stats" id="stats"></div>
+  <details class="std" id="std"><summary>Câu trả lời chuẩn do người duyệt lưu (<span id="nstd">0</span>) — dùng làm nháp cho câu hỏi tương tự</summary><ul id="stdlist"></ul></details>
+</div></header>
+<main id="list"><div class="empty">Chưa có tin nhắn.</div></main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NHOM = {khan_cap:"Khẩn cấp", suc_khoe:"Sức khỏe", can_nguoi:"Cần người xử lý", thong_tin:"Thông tin, thủ tục", ghi_nhan:"Ghi nhận", ngoai_pham_vi:"Ngoài phạm vi"};
+const TT = {cho_duyet:"chờ duyệt", da_tra_loi:"đã trả lời", da_dong:"đã đóng", tu_dong:"đã gửi tự động"};
+const list = document.getElementById("list");
+const drafts = {};  // giữ nội dung đang sửa khi danh sách làm mới
+const feedback = {};  // loại câu đã chọn, ô "lưu chuẩn" theo phiếu
+const TEN_INTENT = {hoi_lich_trinh:"Lịch học", hoi_dia_diem:"Zoom / hình thức học", hoi_hoc_phi:"Phí, gói muối", hoi_dang_ky:"Đăng ký",
+  huy_doi_bao_luu:"Hủy, đổi, bảo lưu", hoi_noi_dung:"Nội dung chương trình", hoi_chuan_bi:"Chuẩn bị", hoi_chung_nhan_tai_lieu:"Chứng nhận, tài liệu",
+  ho_tro_ky_thuat:"Sự cố kỹ thuật", cau_hoi_suc_khoe_ca_nhan:"Sức khỏe", gap_nguoi_phu_trach:"Cần người phụ trách", ngoai_pham_vi:"Ngoài phạm vi", ghi_nhan:"Ghi nhận, cảm ơn"};
+let INTENTS = Object.keys(TEN_INTENT);
+
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await res.json(); if (!res.ok) throw new Error(j.error || res.status); return j;
+}
+function hint(t) {
+  if (t.nhom === "khan_cap") return "Đã gửi thông điệp khẩn cấp cho học viên. Gọi lại ngay qua Hotline. Nháp trấn an theo mẫu: cá nhân hóa trước khi gửi.";
+  if (t.loai_nhap === "ky_thuat") return "Lỗi kỹ thuật: nháp gợi ý cách xử lý thường gặp. Dán link Zoom của buổi hiện tại vào chỗ đánh dấu trước khi gửi.";
+  if (t.loai_nhap === "tran_an") return "Nháp trấn an theo mẫu đã duyệt, không phải tư vấn y khoa. Người đồng hành cá nhân hóa trước khi gửi.";
+  if (t.nhom === "suc_khoe") return "Câu hỏi sức khỏe do người đồng hành/BTC trả lời trực tiếp.";
+  if (t.hanh_dong === "tra_loi_va_chuyen_nguoi") return "Nháp phần chính sách; yêu cầu cần BTC xử lý thêm (hoàn tiền, chuyển khóa, xác nhận…).";
+  if (!t.nhap) return "Hệ thống chưa đủ chắc để soạn nháp. Trả lời trực tiếp.";
+  if (t.kiem_tra_noi_dung) return "Câu hỏi nội dung: đoạn được chọn theo độ giống chữ, có thể không đúng ý. Kiểm tra đoạn có trả lời đúng câu hỏi không trước khi gửi.";
+  return "Nháp lấy nguyên văn từ gói workshop. Kiểm tra trước khi gửi.";
+}
+function card(t) {
+  const open = t.trang_thai === "cho_duyet";
+  const val = drafts[t.id] ?? t.nhap ?? "";
+  return `<div class="card ${open ? "" : "done"}" style="border-left-color:var(--${t.nhom})">
+    <span class="tag" style="background:var(--${t.nhom})">${NHOM[t.nhom]}</span>
+    <span class="meta">${t.id} · ${t.luc} · ${TT[t.trang_thai]} · intent <code>${esc(t.intent)}</code> ${t.diem ?? ""}
+      ${t.ly_do.length ? ` · lý do: ${esc(t.ly_do.join(", "))}` : ""}${t.nguon.length ? ` · nguồn: ${t.nguon.map(n => `<code>${esc(n)}</code>`).join(" ")}` : ""}</span>
+    <div class="q">${esc(t.tin_nhan)}</div>
+    ${t.tham_khao ? `<details class="meta"><summary>Tham khảo FAQ đã duyệt: ${esc(t.tham_khao.tieu_de)}</summary>${esc(t.tham_khao.noi_dung)}</details>` : ""}
+    ${t.ly_do.includes("cau_tra_loi_chuan") ? `<div class="learned"><span class="chuan">Câu trả lời chuẩn</span> người duyệt đã lưu trước đó (${esc(t.nguon[0] || "")})</div>` : ""}
+    ${open ? `<textarea data-id="${t.id}" placeholder="Nhập câu trả lời…">${esc(val)}</textarea>
+      <div class="fb">Loại câu đúng:
+        <select data-intent="${t.id}">${INTENTS.map(i => `<option value="${i}" ${(feedback[t.id]?.intent ?? t.intent) === i ? "selected" : ""}>${TEN_INTENT[i] || i}${i === t.intent ? " (máy đoán)" : ""}</option>`).join("")}</select>
+        ${["khan_cap","suc_khoe"].includes(t.nhom) ? "" : `<label><input type="checkbox" data-std="${t.id}" ${feedback[t.id]?.std ? "checked" : ""}> Lưu câu trả lời này làm câu trả lời chuẩn</label>`}
+        <span>· hệ thống học ngay khi gửi</span></div>
+      <div class="act"><button class="send" data-send="${t.id}">Gửi cho học viên</button><button class="close" data-close="${t.id}">Đóng phiếu</button>
+      <span class="hint">${hint(t)}</span></div>`
+    : (t.tra_loi_da_gui ? `<div class="meta">Đã gửi: ${esc(t.tra_loi_da_gui)}</div>` : "")}
+    ${t.phan_hoi && (t.phan_hoi.intent_dung || t.phan_hoi.luu_chuan) ? `<div class="learned">Đã học: ${t.phan_hoi.intent_da_sua ? `sửa loại câu → <b>${esc(TEN_INTENT[t.phan_hoi.intent_dung] || t.phan_hoi.intent_dung)}</b>` : "xác nhận loại câu"}${t.phan_hoi.luu_chuan ? " · đã lưu câu trả lời chuẩn" : ""}</div>` : ""}
+  </div>`;
+}
+async function refresh() {
+  if (document.activeElement && ["TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;  // không làm mới khi đang gõ / chọn
+  let j; try { j = await api("/api/tickets"); } catch (e) { return; }
+  const s = j.thong_ke;
+  document.getElementById("mode").textContent = s.che_do === "goi_y" ? "chế độ gợi ý: mọi câu trả lời qua người duyệt" : "chế độ tự động";
+  const a = document.getElementById("alert");
+  a.style.display = s.khan_cap_cho ? "block" : "none";
+  a.textContent = `${s.khan_cap_cho} tin khẩn cấp đang chờ xử lý`;
+  document.getElementById("stats").innerHTML =
+    `<span class="stat"><b>${s.cho_duyet}</b>đang chờ</span>` +
+    Object.entries(s.theo_nhom).filter(([, n]) => n).map(([k, n]) => `<span class="stat" style="border-color:var(--${k})"><b>${n}</b>${NHOM[k]}</span>`).join("") +
+    `<span class="stat"><b>${s.nhap_gui_nguyen_van}</b>nháp gửi nguyên văn</span><span class="stat"><b>${s.nhap_da_sua}</b>nháp đã sửa</span>` +
+    `<span class="stat" style="border-color:#2f6f4f"><b>${s.da_hoc_them}</b>câu đã học thêm (${s.da_sua_loai} lần sửa loại)</span><span class="stat" style="border-color:#2f6f4f"><b>${s.cau_tra_loi_chuan}</b>câu trả lời chuẩn</span>`;
+  loadStd();
+  list.innerHTML = j.phieu.length ? j.phieu.map(card).join("") : `<div class="empty">Chưa có tin nhắn.</div>`;
+}
+async function loadStd() {
+  let j; try { j = await api("/api/standard"); } catch (e) { return; }
+  document.getElementById("nstd").textContent = j.cau_tra_loi_chuan.length;
+  document.getElementById("stdlist").innerHTML = j.cau_tra_loi_chuan.map(c =>
+    `<li><b>${esc(c.cau_hoi)}</b> → ${esc(c.tra_loi)} <span class="meta">(${esc(TEN_INTENT[c.intent] || c.intent)})</span><button data-del="${c.i}">Xóa</button></li>`).join("") || "<li>Chưa có.</li>";
+}
+document.getElementById("stdlist").addEventListener("click", async e => {
+  if (e.target.dataset.del === undefined) return;
+  await api(`/api/standard/${e.target.dataset.del}/delete`, {}); loadStd(); refresh();
+});
+list.addEventListener("change", e => {
+  const id = e.target.dataset.intent || e.target.dataset.std; if (!id) return;
+  feedback[id] = feedback[id] || {};
+  if (e.target.dataset.intent) feedback[id].intent = e.target.value; else feedback[id].std = e.target.checked;
+});
+list.addEventListener("input", e => { if (e.target.dataset.id) drafts[e.target.dataset.id] = e.target.value; });
+list.addEventListener("click", async e => {
+  const id = e.target.dataset.send || e.target.dataset.close; if (!id) return;
+  try {
+    if (e.target.dataset.send) await api(`/api/tickets/${id}/reply`, {text: list.querySelector(`textarea[data-id="${id}"]`).value,
+      intent: list.querySelector(`select[data-intent="${id}"]`)?.value, luu_chuan: !!list.querySelector(`input[data-std="${id}"]`)?.checked});
+    else await api(`/api/tickets/${id}/close`, {});
+    delete drafts[id]; delete feedback[id];
+  } catch (err) { alert(err.message); }
+  refresh();
+});
+refresh(); setInterval(refresh, 2000);
+</script>
+</body>
+</html>

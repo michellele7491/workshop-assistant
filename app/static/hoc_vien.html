@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hỏi đáp workshop</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#1f2420; --muted:#6b706b; --line:#e3e0d8; --me:#2f3a33; --stop:#a33a2b; --btc:#2f6f4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:14px 18px; }
+  .wrap { max-width:640px; margin:auto; }
+  h1 { font-size:18px; margin:0; }
+  .sub { color:var(--muted); font-size:13px; }
+  main { max-width:640px; margin:auto; padding:14px 18px 150px; }
+  .row { display:flex; margin:8px 0; }
+  .row.hoc_vien { justify-content:flex-end; }
+  .b { max-width:82%; padding:9px 13px; border-radius:14px; white-space:pre-wrap; }
+  .hoc_vien .b { background:var(--me); color:#fff; border-bottom-right-radius:3px; }
+  .btc .b, .tro_ly .b { background:var(--card); border:1px solid var(--line); border-bottom-left-radius:3px; }
+  .he_thong .b { background:#fbecea; border:1px solid #e7b9b2; color:#5c1f16; }
+  .who { font-size:11px; color:var(--muted); margin-bottom:2px; }
+  .welcome { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chips button { border:1px solid var(--line); background:#fff; border-radius:99px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .chips button:hover { border-color:var(--me); }
+  .state { font-size:12px; color:var(--muted); text-align:right; margin-top:-4px; }
+  form { position:fixed; bottom:0; left:0; right:0; background:linear-gradient(transparent,var(--bg) 35%); padding:22px 18px 16px; }
+  .bar { max-width:640px; margin:auto; display:flex; gap:8px; }
+  input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
+  button.send { padding:0 18px; border:0; border-radius:10px; background:var(--me); color:#fff; font-size:15px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="ten">Hỏi đáp workshop</h1>
+  <div class="sub">Kênh hỏi đáp của Ban tổ chức · <span id="che_do"></span></div></div></header>
+<main>
+  <div class="welcome"><div id="loi_chao"></div><div class="chips" id="chips"></div></div>
+  <div id="log"></div>
+</main>
+<form id="f"><div class="bar"><input id="m" maxlength="1000" placeholder="Nhập tin nhắn…" autocomplete="off"><button class="send">Gửi</button></div></form>
+<script>
+const WHO = {btc:"Ban tổ chức", tro_ly:"Tự động", he_thong:"Thông báo khẩn"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const log = document.getElementById("log"), input = document.getElementById("m");
+let cid = null, seen = 0, mode = "goi_y", lastRole = null;
+
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await res.json(); if (!res.ok) throw new Error(j.error || res.status); return j;
+}
+function render(t) {
+  log.insertAdjacentHTML("beforeend", `<div class="row ${t.vai}"><div>${WHO[t.vai] ? `<div class="who">${WHO[t.vai]} · ${t.luc}</div>` : ""}<div class="b">${esc(t.noi_dung)}</div></div></div>`);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+async function poll() {
+  if (!cid) return;
+  try { const j = await api(`/api/conversations/${cid}?after=${seen}`); j.tin.forEach(t => { render(t); lastRole = t.vai; }); seen += j.tin.length;
+        const st = document.getElementById("state"); if (st && j.tin.some(t => t.vai !== "hoc_vien")) st.remove(); } catch (e) {}
+}
+async function send(text) {
+  try {
+    await api(`/api/conversations/${cid}/messages`, {message:text});
+    await poll();
+    if (!document.getElementById("state") && mode === "goi_y" && lastRole === "hoc_vien")
+      log.insertAdjacentHTML("beforeend", `<div class="state" id="state">Đã gửi · Ban tổ chức sẽ phản hồi sớm</div>`);
+  } catch (e) { log.insertAdjacentHTML("beforeend", `<div class="state">Không gửi được: ${esc(e.message)}</div>`); }
+}
+(async () => {
+  const w = await api("/api/welcome"); mode = w.che_do;
+  document.getElementById("ten").textContent = "Hỏi đáp · " + w.workshop;
+  document.getElementById("che_do").textContent = mode === "goi_y" ? "câu trả lời do người phụ trách duyệt" : "trả lời tự động";
+  document.getElementById("loi_chao").textContent = w.loi_chao;
+  w.chu_de.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c.nhan;
+    b.onclick = () => send(c.cau); document.getElementById("chips").appendChild(b); });
+  cid = (await api("/api/conversations", {})).hoi_thoai;
+  setInterval(poll, 2000);
+})();
+document.getElementById("f").onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (t && cid) { send(t); input.value = ""; } };
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "n": 825,
+ "truoc_duyet_moi_cau": {
+  "p50": 17.85,
+  "p95": 31.34
+ },
+ "sau_chi_muc_dao": {
+  "p50": 3.28,
+  "p95": 5.92
+ },
+ "tang_toc_p50": 5.44,
+ "quyet_dinh_khac_nhau": 0,
+ "khac_lan_chay_T4_v4_da_luu": 0,
+ "chenh_diem_lon_nhat": 0.0,
+ "ghi_chu": "in-process, CPU máy phát triển; cùng tiến trình, cùng thứ tự câu"
+}

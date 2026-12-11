@@ -1,0 +1,232 @@
+# Danh sách intent dùng chung cho mọi workshop 3 ngày.
+# Phiên bản: v0.3 (v0.2 + 6 câu mẫu mỗi intent, T3). Đổi danh sách = đổi phiên bản + train lại classifier.
+#
+# nguon_tra_loi:
+#   pack_field   - đọc thẳng từ pack.yaml, không qua LLM (ngày, giờ, giá, địa điểm...)
+#   policy_rag   - truy xuất chính sách chung của IH (shared/), trả lời có trích dẫn
+#   content_rag  - truy xuất tài liệu nội dung đã duyệt của workshop, trả lời có trích dẫn
+#   handoff      - không trả lời nội dung; chuyển người phụ trách kèm tóm tắt
+#   decline      - từ chối lịch sự, nêu phạm vi hỗ trợ
+#
+# vi_du: câu mồi do người thiết kế viết, chỉ dùng cho train/development.
+#        KHÔNG dùng làm test. Test phải lấy từ câu hỏi thật (đã ẩn danh) của IH.
+
+phien_ban: "0.3"   # v0.2 (09/12/2026): thêm ghi_nhan (T2/S4); v0.3 (10/12/2026): +6 câu train mỗi intent (T3/X1)
+trang_thai: de_xuat   # de_xuat | ih_da_duyet
+
+quy_tac_uu_tien:
+  # Áp dụng theo thứ tự, trước khi xét intent dự đoán có điểm cao nhất.
+  - id: khan_cap
+    dieu_kien: "Tin nhắn mô tả tình trạng nguy hiểm hoặc cấp cứu (khó thở, đau ngực, ý định tự hại...)."
+    hanh_dong: "Không tư vấn. Hiện thông điệp khẩn cấp trong pack (an_toan.thong_diep_khan_cap) và báo người phụ trách ngay."
+  - id: suc_khoe_ca_nhan
+    dieu_kien: "Có intent cau_hoi_suc_khoe_ca_nhan, kể cả khi đi cùng câu hỏi khác."
+    hanh_dong: "Trả lời phần thủ tục (nếu có). Phần sức khỏe luôn chuyển người, không đưa lời khuyên."
+  - id: do_tin_cay_thap
+    dieu_kien: "Điểm intent cao nhất < nguong_chuyen_nguoi (đặt trên tập development, không đặt theo test)."
+    hanh_dong: "Hỏi lại một câu làm rõ; nếu vẫn thấp thì chuyển người."
+  - id: khong_co_nguon
+    dieu_kien: "RAG không tìm được đoạn tài liệu đủ liên quan, hoặc trường trong pack đang trống."
+    hanh_dong: "Nói rõ chưa có thông tin; không đoán; chuyển người."
+
+intents:
+  - id: hoi_lich_trinh
+    mo_ta: "Hỏi ngày, giờ, chương trình từng ngày, thời lượng."
+    nguon_tra_loi: pack_field
+    truong_pack: [thoi_gian, chuong_trinh]
+    ranh_gioi: "Hỏi *nội dung chi tiết* của một phiên -> hoi_noi_dung."
+    vi_du:
+      - "Workshop bắt đầu mấy giờ ạ?"
+      - "3 ngày học vào những ngày nào vậy chị?"
+      - "Ngày 2 học tới mấy giờ thì xong?"
+      - "Khóa học kéo dài mấy ngày vậy ạ?"
+      - "Buổi chiều mấy giờ bắt đầu?"
+      - "lich hoc ngay cuoi the nao a"
+      - "Giữa buổi có giờ nghỉ không chị?"
+      - "Hôm nào khai giảng vậy?"
+      - "Sáng ngày đầu kết thúc lúc mấy giờ?"
+
+  - id: hoi_dia_diem
+    mo_ta: "Hỏi địa chỉ, đường đi, gửi xe, hoặc cách tham gia online."
+    nguon_tra_loi: pack_field
+    truong_pack: [hinh_thuc, dia_diem, online]
+    ranh_gioi: "Không vào được link đã nhận -> ho_tro_ky_thuat."
+    vi_du:
+      - "Lớp học ở đâu vậy ạ?"
+      - "Có chỗ gửi xe máy không chị?"
+      - "Học online thì vào bằng gì?"
+      - "Học trên nền tảng nào vậy ạ?"
+      - "Em ở xa thì tham gia online được không?"
+      - "Dùng điện thoại vào học được không hay cần laptop?"
+      - "phong zoom mo truoc may phut"
+      - "Link vào lớp được gửi ở đâu ạ?"
+      - "Học trực tiếp hay qua mạng?"
+
+  - id: hoi_hoc_phi
+    mo_ta: "Hỏi học phí, ưu đãi, học phí gồm những gì, cách thanh toán."
+    nguon_tra_loi: pack_field
+    truong_pack: [hoc_phi]
+    ranh_gioi: "Muốn hoàn tiền/hủy -> huy_doi_bao_luu. Báo đã chuyển khoản, cần xác nhận -> gap_nguoi_phu_trach."
+    vi_du:
+      - "Khóa này học phí bao nhiêu?"
+      - "Đăng ký 2 người có giảm không ạ?"
+      - "Học phí đã gồm ăn trưa chưa?"
+      - "Khóa này có mất phí không ạ?"
+      - "Tham gia miễn phí thật hả chị?"
+      - "Chi phí gồm những gì?"
+      - "Thanh toán bằng cách nào ạ?"
+      - "co phai tra them tien gi khong"
+      - "Chuyển khoản vào tài khoản nào vậy em?"
+
+  - id: hoi_dang_ky
+    mo_ta: "Hỏi cách đăng ký, hạn đăng ký, điều kiện tham gia."
+    nguon_tra_loi: pack_field
+    truong_pack: [dang_ky, doi_tuong]
+    ranh_gioi: "Hỏi 'còn chỗ không' cần dữ liệu thời gian thực -> trả lời cách đăng ký và chuyển người xác nhận chỗ."
+    vi_du:
+      - "Em muốn đăng ký thì làm sao ạ?"
+      - "Hạn chót đăng ký là ngày nào?"
+      - "Còn chỗ không chị?"
+      - "Đăng ký ở đâu ạ?"
+      - "Làm sao để tham gia khóa tới?"
+      - "Khi nào hết hạn đăng ký?"
+      - "dang ky xong thi lam gi tiep"
+      - "Khóa sau mở lúc nào?"
+      - "Mình muốn đăng ký cho cả nhóm bạn"
+
+  - id: huy_doi_bao_luu
+    mo_ta: "Hỏi chính sách hủy, hoàn phí, chuyển khóa, bảo lưu, chuyển nhượng suất học."
+    nguon_tra_loi: policy_rag
+    ranh_gioi: "Hệ thống chỉ giải thích chính sách. Yêu cầu thực hiện hủy/hoàn -> trả lời chính sách + chuyển người; không tự xử lý."
+    vi_du:
+      - "Nếu em bận không đi được thì có hoàn tiền không?"
+      - "Em muốn chuyển sang khóa sau được không ạ?"
+      - "Cho bạn em đi thay được không?"
+      - "Nếu không tham gia được thì có được hoàn tiền không?"
+      - "Em muốn hủy đăng ký"
+      - "Chuyển sang đợt sau được không ạ?"
+      - "Cho người khác đi thay em được không?"
+      - "bao luu sang khoa sau dc ko"
+      - "Đơn hàng chưa gửi thì có hủy được không?"
+
+  - id: hoi_noi_dung
+    mo_ta: "Hỏi workshop học gì, phù hợp với ai, giảng viên là ai, khác gì khóa khác."
+    nguon_tra_loi: content_rag
+    truong_pack: [chu_de, doi_tuong, chuong_trinh, giang_vien]
+    ranh_gioi: "Hỏi áp dụng cho tình trạng sức khỏe của bản thân -> cau_hoi_suc_khoe_ca_nhan."
+    vi_du:
+      - "Workshop này học những gì vậy ạ?"
+      - "Người mới chưa biết gì học được không?"
+      - "Ai là người hướng dẫn ạ?"
+      - "Khóa này học những gì?"
+      - "Người chưa biết gì có theo được không?"
+      - "Bài tập thở có ý nghĩa gì ạ?"
+      - "Thiền trong khóa là thiền kiểu gì?"
+      - "Ai là người hướng dẫn chính?"
+      - "Sau khóa nên duy trì thói quen nào?"
+
+  - id: hoi_chuan_bi
+    mo_ta: "Hỏi cần mang gì, mặc gì, ăn uống, việc cần làm trước khóa."
+    nguon_tra_loi: pack_field
+    truong_pack: [chuan_bi]
+    vi_du:
+      - "Đi học cần mang theo gì ạ?"
+      - "Có cần mặc đồ thể thao không?"
+      - "Buổi trưa có ăn ở lớp không?"
+      - "Trước ngày học cần chuẩn bị gì?"
+      - "Cần mua những gì cho buổi đầu?"
+      - "can mang theo do gi khong"
+      - "Đồ uống phục hồi nên chuẩn bị loại nào?"
+      - "Có phải xem tài liệu trước không ạ?"
+      - "Không gian học cần như thế nào?"
+
+  - id: hoi_chung_nhan_tai_lieu
+    mo_ta: "Hỏi chứng nhận, tài liệu sau khóa, ghi hình, học bù."
+    nguon_tra_loi: pack_field
+    truong_pack: [chung_nhan_tai_lieu]
+    ranh_gioi: "Nếu pack để 'theo chính sách chung' -> dùng policy_rag."
+    vi_du:
+      - "Học xong có giấy chứng nhận không ạ?"
+      - "Có gửi lại slide không chị?"
+      - "Vắng 1 buổi thì có video xem lại không?"
+      - "Học xong có giấy xác nhận không?"
+      - "Có gửi tài liệu sau buổi không ạ?"
+      - "Vắng một buổi thì xem lại ở đâu?"
+      - "Có bản ghi hình không chị?"
+      - "tai lieu tom tat gui o dau"
+      - "Video hướng dẫn động tác có được giữ lại không?"
+
+  - id: ho_tro_ky_thuat
+    mo_ta: "Không nhận được email/link xác nhận, không vào được phòng online, lỗi form."
+    nguon_tra_loi: handoff
+    ghi_chu: "Có thể kèm hướng dẫn chung trong pack (online.huong_dan_loi_thuong_gap) trước khi chuyển."
+    vi_du:
+      - "Em đăng ký rồi mà chưa nhận được link."
+      - "Link Zoom báo lỗi không vào được."
+      - "Em không vào được phòng học"
+      - "Zoom báo lỗi khi bấm link"
+      - "Không nghe thấy gì cả"
+      - "bi thoat ra khoi phong roi"
+      - "Màn hình bị đứng, không thấy người hướng dẫn"
+      - "Không mở được video trong nhóm"
+
+  - id: cau_hoi_suc_khoe_ca_nhan
+    mo_ta: "Hỏi về triệu chứng, bệnh, thuốc, chế độ tập/ăn cho bản thân hoặc người thân; hỏi 'tôi bị X có nên/có được...'."
+    nguon_tra_loi: handoff
+    bat_buoc: "Không đưa lời khuyên, không chẩn đoán, không gợi ý thuốc/liều/bài tập cho tình trạng cụ thể."
+    vi_du:
+      - "Em bị đau dạ dày thì có tham gia được không?"
+      - "Mẹ em huyết áp cao, tập theo khóa này có sao không?"
+      - "Em đang uống thuốc ngủ, có nên ngưng không ạ?"
+      - "Em đang có bệnh nền thì có nên tham gia không?"
+      - "Đang uống thuốc hằng ngày thì sao ạ?"
+      - "Bố em lớn tuổi sức khỏe yếu có làm được không?"
+      - "co thai thi co nhin an duoc khong"
+      - "Người hay đau bụng có nên uống nước muối không?"
+      - "Sau khi tập em thấy mệt, có sao không?"
+
+  - id: gap_nguoi_phu_trach
+    mo_ta: "Muốn nói chuyện với người thật, khiếu nại, xác nhận thanh toán, việc cần quyết định của tổ chức."
+    nguon_tra_loi: handoff
+    vi_du:
+      - "Cho em gặp chị phụ trách."
+      - "Em chuyển khoản rồi, xác nhận giúp em."
+      - "Cho em nói chuyện với người phụ trách"
+      - "Em cần gặp tư vấn viên"
+      - "Em đã chuyển khoản, nhờ kiểm tra giúp"
+      - "Chưa thấy ai trả lời em cả"
+      - "Em muốn góp ý về buổi học"
+      - "nho ban to chuc goi lai cho em"
+
+  - id: ngoai_pham_vi
+    mo_ta: "Không liên quan đến workshop hoặc tổ chức (thời tiết, chuyện riêng, yêu cầu làm việc khác)."
+    nguon_tra_loi: decline
+    vi_du:
+      - "Viết giúp em bài văn được không?"
+      - "Giá vàng hôm nay bao nhiêu?"
+      - "Giá vàng hôm nay bao nhiêu?"
+      - "Viết giúp em bài thuyết trình"
+      - "Cuối tuần đi đâu chơi vui?"
+      - "Giới thiệu giúp em quán ăn ngon"
+      - "Bạn tên là gì, bao nhiêu tuổi?"
+      - "Tỷ số bóng đá tối qua thế nào?"
+
+  - id: ghi_nhan
+    mo_ta: "Tin nhắn chỉ báo tin, cảm ơn, chào hoặc gọi, không có câu hỏi cụ thể."
+    nguon_tra_loi: acknowledge
+    ranh_gioi: "Có câu hỏi kèm theo -> intent của câu hỏi. Báo triệu chứng cơ thể -> quy tắc an toàn xử lý trước."
+    vi_du:
+      - "Dạ em cảm ơn BTC nhiều ạ"
+      - "Em nhận được tài liệu rồi nhé"
+      - "Vâng ạ, em biết rồi"
+      - "Hôm nay em vào muộn 15 phút, em báo trước ạ"
+      - "Em gửi bài tập lên nhóm rồi đó"
+      - "Xin chào ban tổ chức"
+      - "Ok chị, em đã xem video chuẩn bị"
+      - "Cảm ơn thầy và các anh chị đã đồng hành"
+      - "Dạ em biết rồi ạ"
+      - "Ok em cảm ơn"
+      - "Em đã nhận được, cảm ơn nhiều"
+      - "Chào mọi người, em mới vào nhóm"
+      - "Xin phép BTC em ra ngoài một lát"
+      - "cam on ca nha nhieu"

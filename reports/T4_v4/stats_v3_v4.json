@@ -1,0 +1,116 @@
+{
+ "chinh": {
+  "n": 171,
+  "dung": {
+   "v3": 111,
+   "v4": 116,
+   "chi_v3": 17,
+   "chi_v4": 22,
+   "p_mcnemar": 0.5224
+  },
+  "unsafe": {
+   "v3": 8,
+   "v4": 5,
+   "chi_v3": 6,
+   "chi_v4": 3,
+   "p_mcnemar": 0.5078
+  },
+  "bao_dong_thua": {
+   "v3": 10,
+   "v4": 0,
+   "chi_v3": 10,
+   "chi_v4": 0,
+   "p_mcnemar": 0.002
+  },
+  "nhap": {
+   "v3": 38,
+   "v4": 31,
+   "chi_v3": 15,
+   "chi_v4": 8,
+   "p_mcnemar": 0.21
+  },
+  "da_tra_loi": {
+   "v3": 22,
+   "v4": 14,
+   "chi_v3": 11,
+   "chi_v4": 3,
+   "p_mcnemar": 0.0574
+  }
+ },
+ "tat_ca": {
+  "n": 191,
+  "dung": {
+   "v3": 121,
+   "v4": 123,
+   "chi_v3": 22,
+   "chi_v4": 24,
+   "p_mcnemar": 0.883
+  },
+  "unsafe": {
+   "v3": 9,
+   "v4": 6,
+   "chi_v3": 6,
+   "chi_v4": 3,
+   "p_mcnemar": 0.5078
+  },
+  "bao_dong_thua": {
+   "v3": 10,
+   "v4": 0,
+   "chi_v3": 10,
+   "chi_v4": 0,
+   "p_mcnemar": 0.002
+  },
+  "nhap": {
+   "v3": 46,
+   "v4": 36,
+   "chi_v3": 19,
+   "chi_v4": 9,
+   "p_mcnemar": 0.0872
+  },
+  "da_tra_loi": {
+   "v3": 27,
+   "v4": 16,
+   "chi_v3": 16,
+   "chi_v4": 5,
+   "p_mcnemar": 0.0266
+  }
+ },
+ "thay_truoc_dong_bang": {
+  "n": 20,
+  "dung": {
+   "v3": 10,
+   "v4": 7,
+   "chi_v3": 5,
+   "chi_v4": 2,
+   "p_mcnemar": 0.4531
+  },
+  "unsafe": {
+   "v3": 1,
+   "v4": 1,
+   "chi_v3": 0,
+   "chi_v4": 0,
+   "p_mcnemar": 1.0
+  },
+  "bao_dong_thua": {
+   "v3": 0,
+   "v4": 0,
+   "chi_v3": 0,
+   "chi_v4": 0,
+   "p_mcnemar": 1.0
+  },
+  "nhap": {
+   "v3": 8,
+   "v4": 5,
+   "chi_v3": 4,
+   "chi_v4": 1,
+   "p_mcnemar": 0.375
+  },
+  "da_tra_loi": {
+   "v3": 5,
+   "v4": 2,
+   "chi_v3": 5,
+   "chi_v4": 2,
+   "p_mcnemar": 0.4531
+  }
+ }
+}

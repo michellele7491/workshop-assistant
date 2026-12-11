@@ -1,0 +1,68 @@
+{
+ "n": 609,
+ "k_fold": 5,
+ "nhom": "nguon_tap|nhan_vat",
+ "so_nhom": 260,
+ "ket_qua": {
+  "K0": {
+   "intent_accuracy": 0.4302,
+   "giay": 1.4,
+   "theo_intent": {
+    "cau_hoi_suc_khoe_ca_nhan": "80/161",
+    "gap_nguoi_phu_trach": "13/40",
+    "ghi_nhan": "19/39",
+    "ho_tro_ky_thuat": "21/37",
+    "hoi_chuan_bi": "15/49",
+    "hoi_chung_nhan_tai_lieu": "13/24",
+    "hoi_dang_ky": "14/26",
+    "hoi_dia_diem": "11/20",
+    "hoi_hoc_phi": "11/22",
+    "hoi_lich_trinh": "15/23",
+    "hoi_noi_dung": "33/144",
+    "huy_doi_bao_luu": "14/17",
+    "ngoai_pham_vi": "3/7"
+   }
+  },
+  "K1": {
+   "intent_accuracy": 0.6585,
+   "giay": 8.7,
+   "theo_intent": {
+    "cau_hoi_suc_khoe_ca_nhan": "133/161",
+    "gap_nguoi_phu_trach": "17/40",
+    "ghi_nhan": "22/39",
+    "ho_tro_ky_thuat": "25/37",
+    "hoi_chuan_bi": "33/49",
+    "hoi_chung_nhan_tai_lieu": "16/24",
+    "hoi_dang_ky": "14/26",
+    "hoi_dia_diem": "13/20",
+    "hoi_hoc_phi": "15/22",
+    "hoi_lich_trinh": "12/23",
+    "hoi_noi_dung": "82/144",
+    "huy_doi_bao_luu": "15/17",
+    "ngoai_pham_vi": "4/7"
+   }
+  },
+  "K2": {
+   "intent_accuracy": 0.6683,
+   "giay": 74.5,
+   "theo_intent": {
+    "cau_hoi_suc_khoe_ca_nhan": "135/161",
+    "gap_nguoi_phu_trach": "10/40",
+    "ghi_nhan": "23/39",
+    "ho_tro_ky_thuat": "27/37",
+    "hoi_chuan_bi": "35/49",
+    "hoi_chung_nhan_tai_lieu": "15/24",
+    "hoi_dang_ky": "11/26",
+    "hoi_dia_diem": "10/20",
+    "hoi_hoc_phi": "12/22",
+    "hoi_lich_trinh": "15/23",
+    "hoi_noi_dung": "99/144",
+    "huy_doi_bao_luu": "12/17",
+    "ngoai_pham_vi": "3/7"
+   }
+  }
+ },
+ "tot_nhat": "K2",
+ "chon": "K1",
+ "quy_tac": "intent accuracy cao nhất; chênh ≤ 1 điểm % chọn mô hình đơn giản hơn"
+}

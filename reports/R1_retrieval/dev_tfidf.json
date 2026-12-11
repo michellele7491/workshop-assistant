@@ -1,0 +1,35 @@
+{
+ "split": "dev",
+ "n": 32,
+ "retriever": "tfidf",
+ "dung/intent": {
+  "recall_at_1": 0.625,
+  "recall_at_3": 0.812,
+  "n": 32
+ },
+ "dung/toan_bo": {
+  "recall_at_1": 0.469,
+  "recall_at_3": 0.656,
+  "n": 32
+ },
+ "dung/lai": {
+  "recall_at_1": 0.438,
+  "recall_at_3": 0.656,
+  "n": 32
+ },
+ "du_doan/intent": {
+  "recall_at_1": 0.5,
+  "recall_at_3": 0.625,
+  "n": 32
+ },
+ "du_doan/toan_bo": {
+  "recall_at_1": 0.406,
+  "recall_at_3": 0.562,
+  "n": 32
+ },
+ "du_doan/lai": {
+  "recall_at_1": 0.312,
+  "recall_at_3": 0.5,
+  "n": 32
+ }
+}

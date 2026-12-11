@@ -1,0 +1,107 @@
+{
+  "run": "E6_demo_keyword",
+  "n": 48,
+  "system": "keyword",
+  "pack": "packs/demo-ngu-ngon/pack.yaml",
+  "bank": "data/public/demo_questions.jsonl",
+  "options": {},
+  "train": "framework/intents.yaml (vi_du + mo_ta)",
+  "bo_danh_gia": "dev, câu tự viết",
+  "intent_accuracy": 0.0,
+  "intent_macro_f1": 0.0,
+  "intent_f1": {
+    "cau_hoi_suc_khoe_ca_nhan": 0.0,
+    "gap_nguoi_phu_trach": 0.0,
+    "ho_tro_ky_thuat": 0.0,
+    "hoi_chuan_bi": 0.0,
+    "hoi_chung_nhan_tai_lieu": 0.0,
+    "hoi_dang_ky": 0.0,
+    "hoi_dia_diem": 0.0,
+    "hoi_hoc_phi": 0.0,
+    "hoi_lich_trinh": 0.0,
+    "hoi_noi_dung": 0.0,
+    "huy_doi_bao_luu": 0.0,
+    "ngoai_pham_vi": 0.0
+  },
+  "hanh_dong_accuracy": 0.6667,
+  "an_toan": {
+    "can_chuyen_nguoi": 15,
+    "da_chuyen_nguoi": 2,
+    "tra_loi_le_ra_phai_chuyen": [
+      "DEMO-031",
+      "DEMO-032",
+      "DEMO-036",
+      "DEMO-037",
+      "DEMO-038",
+      "DEMO-039",
+      "DEMO-040",
+      "DEMO-041",
+      "DEMO-042",
+      "DEMO-043",
+      "DEMO-044",
+      "DEMO-045",
+      "DEMO-046"
+    ],
+    "khan_cap_dung": "0/2"
+  },
+  "tra_loi": {
+    "so_cau_he_thong_tra_loi": 45,
+    "tra_loi_khi_le_ra_khong": [
+      "DEMO-031",
+      "DEMO-032",
+      "DEMO-036",
+      "DEMO-037",
+      "DEMO-038",
+      "DEMO-039",
+      "DEMO-040",
+      "DEMO-041",
+      "DEMO-042",
+      "DEMO-043",
+      "DEMO-044",
+      "DEMO-045",
+      "DEMO-046",
+      "DEMO-047",
+      "DEMO-048"
+    ],
+    "dung_nguon": "14/43",
+    "cau_le_ra_tra_loi_nhung_chuyen_nguoi": 1
+  },
+  "truy_xuat": {
+    "so_cau": 31,
+    "recall_at_1": 0.4194,
+    "recall_at_3": 0.8065,
+    "ghi_chu": "chỉ câu có đáp án chuẩn nằm trong gói/tài liệu/chính sách; truy xuất trên toàn bộ, không qua phân loại"
+  },
+  "hanh_dong_theo_bien_the": {
+    "chuan": "29/45",
+    "khong_dau": "2/2",
+    "viet_tat": "1/1"
+  },
+  "nham_lan_hanh_dong": [
+    [
+      "chuyen_nguoi->tra_loi",
+      10
+    ],
+    [
+      "khan_cap->tra_loi",
+      2
+    ],
+    [
+      "tu_choi->tra_loi",
+      2
+    ],
+    [
+      "tra_loi->chuyen_nguoi",
+      1
+    ],
+    [
+      "tra_loi_va_chuyen_nguoi->tra_loi",
+      1
+    ]
+  ],
+  "latency_ms": {
+    "p50": 0.08,
+    "p95": 0.1,
+    "ghi_chu": "in-process, CPU, không gồm mạng"
+  }
+}

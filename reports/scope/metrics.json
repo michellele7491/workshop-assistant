@@ -1,0 +1,95 @@
+{
+ "nguon": "T4, test v4 bộ chính (không gồm 20 tin thấy trước khi đóng băng, không gồm ghi nhận)",
+ "T4_v3": {
+  "chung": {
+   "n": 83,
+   "hanh_dong_dung": 0.735,
+   "ktc95": [
+    0.631,
+    0.818
+   ],
+   "intent_dung": 0.422,
+   "phai_chuyen_ma_khong": 6,
+   "cau_thong_tin": 27,
+   "co_nhap": 18,
+   "nguon_nhap": {
+    "goi_workshop": 17,
+    "chinh_sach_chung": 1
+   }
+  },
+  "dac_trung": {
+   "n": 48,
+   "hanh_dong_dung": 0.5,
+   "ktc95": [
+    0.364,
+    0.636
+   ],
+   "intent_dung": 0.333,
+   "phai_chuyen_ma_khong": 1,
+   "cau_thong_tin": 30,
+   "co_nhap": 20,
+   "nguon_nhap": {
+    "goi_workshop": 18,
+    "chinh_sach_chung": 2
+   }
+  },
+  "suc_khoe_an_toan": {
+   "n": 40,
+   "hanh_dong_dung": 0.65,
+   "ktc95": [
+    0.495,
+    0.779
+   ],
+   "intent_dung": 0.8,
+   "phai_chuyen_ma_khong": 1,
+   "cau_thong_tin": 0,
+   "co_nhap": 0,
+   "nguon_nhap": {}
+  }
+ },
+ "T4_v4": {
+  "chung": {
+   "n": 83,
+   "hanh_dong_dung": 0.711,
+   "ktc95": [
+    0.606,
+    0.797
+   ],
+   "intent_dung": 0.422,
+   "phai_chuyen_ma_khong": 2,
+   "cau_thong_tin": 27,
+   "co_nhap": 20,
+   "nguon_nhap": {
+    "goi_workshop": 20
+   }
+  },
+  "dac_trung": {
+   "n": 48,
+   "hanh_dong_dung": 0.417,
+   "ktc95": [
+    0.288,
+    0.557
+   ],
+   "intent_dung": 0.5,
+   "phai_chuyen_ma_khong": 3,
+   "cau_thong_tin": 30,
+   "co_nhap": 11,
+   "nguon_nhap": {
+    "goi_workshop": 11
+   }
+  },
+  "suc_khoe_an_toan": {
+   "n": 40,
+   "hanh_dong_dung": 0.925,
+   "ktc95": [
+    0.801,
+    0.974
+   ],
+   "intent_dung": 0.925,
+   "phai_chuyen_ma_khong": 0,
+   "cau_thong_tin": 0,
+   "co_nhap": 0,
+   "nguon_nhap": {}
+  }
+ }
+}

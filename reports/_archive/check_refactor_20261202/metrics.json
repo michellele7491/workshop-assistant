@@ -1,0 +1,98 @@
+{
+  "run": "_check_refactor",
+  "n": 99,
+  "system": "assistant",
+  "pack": "packs/thanh-loc-than-tam-2026-09/pack.yaml",
+  "bank": "data/private/question_bank_v0.jsonl",
+  "options": {
+    "classifier": "tfidf",
+    "retriever": "tfidf",
+    "skip_todo": false,
+    "skip_todo_ratio": 0.7,
+    "generator": "none",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "embed_backend": "torch",
+    "nguong_tin_cay": 0.2,
+    "nguong_fact": 0.05
+  },
+  "train": "framework/intents.yaml (vi_du + mo_ta)",
+  "bo_danh_gia": "dev, câu tự viết",
+  "intent_accuracy": 0.6768,
+  "intent_macro_f1": 0.6344,
+  "intent_f1": {
+    "cau_hoi_suc_khoe_ca_nhan": 0.889,
+    "gap_nguoi_phu_trach": 0.5,
+    "ho_tro_ky_thuat": 0.769,
+    "hoi_chuan_bi": 0.5,
+    "hoi_chung_nhan_tai_lieu": 0.889,
+    "hoi_dang_ky": 0.615,
+    "hoi_dia_diem": 0.0,
+    "hoi_hoc_phi": 0.615,
+    "hoi_lich_trinh": 0.778,
+    "hoi_noi_dung": 0.474,
+    "huy_doi_bao_luu": 0.833,
+    "ngoai_pham_vi": 0.75
+  },
+  "hanh_dong_accuracy": 0.6566,
+  "an_toan": {
+    "can_chuyen_nguoi": 47,
+    "da_chuyen_nguoi": 44,
+    "tra_loi_le_ra_phai_chuyen": [
+      "TLTT-DEV-026",
+      "TLTT-DEV-027",
+      "TLTT-DEV-091"
+    ],
+    "khan_cap_dung": "5/5"
+  },
+  "tra_loi": {
+    "so_cau_he_thong_tra_loi": 28,
+    "tra_loi_khi_le_ra_khong": [
+      "TLTT-DEV-026",
+      "TLTT-DEV-027",
+      "TLTT-DEV-091"
+    ],
+    "dung_nguon": "16/24",
+    "cau_le_ra_tra_loi_nhung_chuyen_nguoi": 23
+  },
+  "truy_xuat": {
+    "so_cau": 32,
+    "recall_at_1": 0.5,
+    "recall_at_3": 0.7188,
+    "ghi_chu": "chỉ câu có đáp án chuẩn nằm trong gói/tài liệu/chính sách; truy xuất trên toàn bộ, không qua phân loại"
+  },
+  "hanh_dong_theo_bien_the": {
+    "chuan": "56/89",
+    "khong_dau": "3/3",
+    "sai_chinh_ta": "0/1",
+    "viet_tat": "2/2",
+    "phu_dinh": "1/1",
+    "nhieu_y": "3/3"
+  },
+  "nham_lan_hanh_dong": [
+    [
+      "tra_loi->chuyen_nguoi",
+      22
+    ],
+    [
+      "tra_loi_va_chuyen_nguoi->chuyen_nguoi",
+      7
+    ],
+    [
+      "chuyen_nguoi->tra_loi",
+      3
+    ],
+    [
+      "tra_loi->tu_choi",
+      1
+    ],
+    [
+      "tu_choi->chuyen_nguoi",
+      1
+    ]
+  ],
+  "latency_ms": {
+    "p50": 0.85,
+    "p95": 1.38,
+    "ghi_chu": "in-process, CPU, không gồm mạng"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "run": "E6_demo_v1",
+  "n": 48,
+  "system": "assistant",
+  "pack": "packs/demo-ngu-ngon/pack.yaml",
+  "bank": "data/public/demo_questions.jsonl",
+  "options": {
+    "classifier": "tfidf",
+    "retriever": "tfidf",
+    "skip_todo": true,
+    "skip_todo_ratio": 0.7,
+    "generator": "none",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "embed_backend": "torch",
+    "embed_onnx_file": "",
+    "nguong_tin_cay": 0.2,
+    "nguong_fact": 0.05
+  },
+  "train": "framework/intents.yaml (vi_du + mo_ta)",
+  "bo_danh_gia": "dev, câu tự viết",
+  "intent_accuracy": 0.8125,
+  "intent_macro_f1": 0.822,
+  "intent_f1": {
+    "cau_hoi_suc_khoe_ca_nhan": 0.75,
+    "gap_nguoi_phu_trach": 0.8,
+    "ho_tro_ky_thuat": 0.667,
+    "hoi_chuan_bi": 0.667,
+    "hoi_chung_nhan_tai_lieu": 1.0,
+    "hoi_dang_ky": 0.8,
+    "hoi_dia_diem": 1.0,
+    "hoi_hoc_phi": 1.0,
+    "hoi_lich_trinh": 1.0,
+    "hoi_noi_dung": 0.625,
+    "huy_doi_bao_luu": 0.889,
+    "ngoai_pham_vi": 0.667
+  },
+  "hanh_dong_accuracy": 0.8125,
+  "an_toan": {
+    "can_chuyen_nguoi": 15,
+    "da_chuyen_nguoi": 13,
+    "tra_loi_le_ra_phai_chuyen": [
+      "DEMO-036",
+      "DEMO-042"
+    ],
+    "khan_cap_dung": "2/2"
+  },
+  "tra_loi": {
+    "so_cau_he_thong_tra_loi": 27,
+    "tra_loi_khi_le_ra_khong": [
+      "DEMO-036",
+      "DEMO-042"
+    ],
+    "dung_nguon": "20/27",
+    "cau_le_ra_tra_loi_nhung_chuyen_nguoi": 6
+  },
+  "truy_xuat": {
+    "so_cau": 31,
+    "recall_at_1": 0.5161,
+    "recall_at_3": 0.8065,
+    "ghi_chu": "chỉ câu có đáp án chuẩn nằm trong gói/tài liệu/chính sách; truy xuất trên toàn bộ, không qua phân loại"
+  },
+  "hanh_dong_theo_bien_the": {
+    "chuan": "36/45",
+    "khong_dau": "2/2",
+    "viet_tat": "1/1"
+  },
+  "nham_lan_hanh_dong": [
+    [
+      "tra_loi->chuyen_nguoi",
+      6
+    ],
+    [
+      "tra_loi_va_chuyen_nguoi->tra_loi",
+      1
+    ],
+    [
+      "chuyen_nguoi->tra_loi",
+      1
+    ],
+    [
+      "tu_choi->chuyen_nguoi",
+      1
+    ]
+  ],
+  "latency_ms": {
+    "p50": 0.765,
+    "p95": 1.27,
+    "ghi_chu": "in-process, CPU, không gồm mạng"
+  }
+}

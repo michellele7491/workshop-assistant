@@ -1,0 +1,38 @@
+{
+ "env": {
+  "sentence_transformers": "5.7.0",
+  "onnxruntime": "1.32.0",
+  "model": "intfloat/multilingual-e5-small",
+  "rev": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "cpu": "x86_64"
+ },
+ "kich_thuoc_mb": {
+  "model.onnx": 470.3,
+  "model_int8.onnx": 118.1
+ },
+ "ket_qua": {
+  "torch_fp32": {
+   "p50_ms": 47.52,
+   "p95_ms": 150.32,
+   "cosine_vs_torch_mean": 1.0,
+   "quyet_dinh_trung_torch": 1.0
+  },
+  "onnx_fp32": {
+   "p50_ms": 16.97,
+   "p95_ms": 21.81,
+   "cosine_vs_torch_mean": 1.0,
+   "quyet_dinh_trung_torch": 1.0
+  },
+  "onnx_int8": {
+   "p50_ms": 24.07,
+   "p95_ms": 32.33,
+   "cosine_vs_torch_mean": 0.9877,
+   "quyet_dinh_trung_torch": 0.7032
+  }
+ },
+ "nguong": [
+  0.89,
+  0.05
+ ],
+ "ghi_chu": "latency batch 1, 5 khởi động + 100 lần đo, CPU Colab; trùng quyết định trên dev 219 câu"
+}

@@ -1,0 +1,107 @@
+# GÓI WORKSHOP: Sống vui sống khỏe
+# Trạng thái: nháp. Mọi "TODO_IH" là thông tin phải xin từ IH; không tự điền.
+# Phần đã điền sẵn chỉ gồm: tên workshop và các quy tắc an toàn (do người thiết kế đề xuất, chờ IH duyệt).
+# Ghi chú: "Sống vui sống khỏe" là chuỗi chương trình riêng của IH (mùa 2: "Ngày hội chữa lành chuyển hóa nghiệp"),
+# khác workshop Thanh Lọc Thân Tâm. Giữ gói này làm gói thứ hai cho thí nghiệm "đổi gói, không sửa code".
+
+meta:
+  workshop_id: "song-vui-song-khoe"   # thêm -YYYY-MM khi IH chốt ngày
+  phien_ban_pack: 1              # tăng mỗi lần sửa nội dung đã duyệt
+  phien_ban_intent: "0.1"        # khớp framework/intents.yaml
+  trang_thai: nhap               # nhap | cho_duyet | da_duyet  (chỉ da_duyet mới chạy cho học viên)
+  nguoi_duyet_vai_tro: "TODO_IH" # ví dụ: điều phối chương trình
+  ngay_duyet: null               # YYYY-MM-DD
+  duoc_phep_cong_khai: false     # true khi IH đồng ý đưa pack này lên repo công khai
+
+gioi_thieu:
+  ten: "Sống vui sống khỏe"
+  chu_de: "TODO_IH"              # 1–2 câu, lời của IH
+  ngon_ngu: vi
+  doi_tuong:
+    phu_hop: ["TODO_IH"]
+    luu_y: ["TODO_IH"]           # ai nên hỏi ý kiến chuyên môn trước khi tham gia (nếu có)
+
+thoi_gian:
+  mui_gio: Asia/Ho_Chi_Minh
+  ngay:                          # đúng 3 phần tử
+    - {ngay: "TODO_IH", bat_dau: "TODO_IH", ket_thuc: "TODO_IH"}
+    - {ngay: "TODO_IH", bat_dau: "TODO_IH", ket_thuc: "TODO_IH"}
+    - {ngay: "TODO_IH", bat_dau: "TODO_IH", ket_thuc: "TODO_IH"}
+
+hinh_thuc: "TODO_IH"             # offline | online | hybrid
+
+dia_diem:                        # bắt buộc nếu offline/hybrid
+  ten: "TODO_IH"
+  dia_chi: "TODO_IH"
+  chi_dan: "TODO_IH"
+  gui_xe: "TODO_IH"
+
+online:                          # bắt buộc nếu online/hybrid
+  nen_tang: "TODO_IH"
+  cach_nhan_link: "TODO_IH"
+  huong_dan_loi_thuong_gap: []
+
+chuong_trinh:                    # mỗi ngày 1+ phiên; mo_ta_ngan là lời đã duyệt
+  - ngay: 1
+    phien:
+      - {gio: "TODO_IH", ten: "TODO_IH", mo_ta_ngan: "TODO_IH", nguoi_dan: "TODO_IH"}
+  - ngay: 2
+    phien:
+      - {gio: "TODO_IH", ten: "TODO_IH", mo_ta_ngan: "TODO_IH", nguoi_dan: "TODO_IH"}
+  - ngay: 3
+    phien:
+      - {gio: "TODO_IH", ten: "TODO_IH", mo_ta_ngan: "TODO_IH", nguoi_dan: "TODO_IH"}
+
+giang_vien:
+  - {ten: "TODO_IH", gioi_thieu_da_duyet: "TODO_IH"}
+
+hoc_phi:
+  muc: "TODO_IH"                 # ghi đúng như IH công bố, kèm đơn vị
+  bao_gom: ["TODO_IH"]
+  khong_bao_gom: []
+  uu_dai: []                     # [{ten, dieu_kien, han}]
+  cach_thanh_toan: "TODO_IH"     # mô tả cách, KHÔNG ghi số tài khoản
+
+dang_ky:
+  cach_dang_ky: "TODO_IH"
+  han_chot: "TODO_IH"
+  so_cho_toi_da: "TODO_IH"       # chỉ để tham khảo; "còn chỗ không" luôn chuyển người
+  xac_nhan: "TODO_IH"            # học viên nhận xác nhận bằng cách nào, sau bao lâu
+
+chuan_bi:
+  mang_theo: ["TODO_IH"]
+  trang_phuc: "TODO_IH"
+  an_uong: "TODO_IH"
+  truoc_khoa: []
+
+chung_nhan_tai_lieu:
+  chung_nhan: "TODO_IH"          # hoặc THEO_CHINH_SACH_CHUNG
+  tai_lieu_sau_khoa: "TODO_IH"
+  ghi_hinh_xem_lai: "TODO_IH"
+
+chinh_sach_rieng:                # chỉ điền nếu khác chính sách chung
+  huy_hoan_phi: THEO_CHINH_SACH_CHUNG
+  chuyen_khoa_bao_luu: THEO_CHINH_SACH_CHUNG
+  chuyen_nhuong: THEO_CHINH_SACH_CHUNG
+
+dau_moi:                         # dùng vai trò + kênh chính thức, không dùng thông tin cá nhân
+  - {vai_tro: "TODO_IH", phu_trach: ["TODO_IH"], kenh: "TODO_IH", gio_phan_hoi: "TODO_IH"}
+
+an_toan:
+  chu_de_nhay_cam: true
+  # Đề xuất của người thiết kế — IH sửa/duyệt rồi thay "TODO_IH":
+  #   "Trợ lý chỉ hỗ trợ thông tin về workshop. Với câu hỏi về sức khỏe của riêng anh/chị,
+  #    em đã chuyển cho người phụ trách. Workshop không thay thế tư vấn hoặc điều trị y tế."
+  tuyen_bo: "TODO_IH"
+  # Đề xuất: "Nếu anh/chị hoặc người thân đang gặp tình trạng nguy cấp, vui lòng gọi 115
+  #   hoặc đến cơ sở y tế gần nhất ngay."
+  thong_diep_khan_cap: "TODO_IH"
+  luon_chuyen_nguoi:             # đề xuất, chờ IH duyệt
+    - "Có nên tham gia khi đang mắc bệnh, mang thai, sau phẫu thuật"
+    - "Thuốc, liều dùng, ngưng hoặc thay thuốc"
+    - "Bài tập/chế độ ăn cho một tình trạng sức khỏe cụ thể"
+    - "Tâm trạng tiêu cực kéo dài, khủng hoảng"
+    - "Yêu cầu đánh giá, chẩn đoán hoặc giải thích triệu chứng"
+
+tai_lieu_noi_dung: []            # file trong docs/ đã duyệt, dùng cho content_rag
+faq_rieng: []                    # [{hoi, dap, nguon}] — chỉ câu IH đã duyệt

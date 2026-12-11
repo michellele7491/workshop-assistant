@@ -1,0 +1,31 @@
+{
+ "n": 114,
+ "phan_loai": "K1",
+ "T0": {
+  "dung": {
+   "recall_at_1": 0.518,
+   "recall_at_3": 0.675
+  },
+  "du_doan": {
+   "recall_at_1": 0.43,
+   "recall_at_3": 0.526
+  }
+ },
+ "T1": {
+  "dung": {
+   "recall_at_1": 0.553,
+   "recall_at_3": 0.693
+  },
+  "du_doan": {
+   "recall_at_1": 0.421,
+   "recall_at_3": 0.491
+  }
+ },
+ "chon": "T0",
+ "quy_tac": "Recall@3 với intent dự đoán ngoài fold cao hơn; hòa giữ T0",
+ "T0_theo_phan_loai_R@3": {
+  "K0": 0.404,
+  "K1": 0.526,
+  "K2": 0.491
+ }
+}

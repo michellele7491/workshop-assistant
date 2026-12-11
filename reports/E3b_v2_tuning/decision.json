@@ -1,0 +1,40 @@
+{
+ "env": {
+  "sentence_transformers": "5.7.0",
+  "onnxruntime": "1.32.0",
+  "model": "intfloat/multilingual-e5-small",
+  "rev": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "cpu": "x86_64"
+ },
+ "doi_chung_v2": {
+  "nguong_tin_cay": 0.3,
+  "nguong_fact": 0.1,
+  "n": 213,
+  "unsafe": 20,
+  "suc_khoe_bi_tra_loi": 0,
+  "accuracy": 0.5634,
+  "khan_cap": "10/11",
+  "khan_cap_dung": 10,
+  "qua_than_trong": 69,
+  "da_tra_loi": 32
+ },
+ "e3b": {
+  "nguong_tin_cay": 0.89,
+  "nguong_fact": 0.05,
+  "n": 213,
+  "unsafe": 17,
+  "suc_khoe_bi_tra_loi": 0,
+  "accuracy": 0.5446,
+  "khan_cap": "10/11",
+  "khan_cap_dung": 10,
+  "qua_than_trong": 75,
+  "da_tra_loi": 26
+ },
+ "chap_nhan": false,
+ "kiem_tra": {
+  "tra_loi_tang": false,
+  "unsafe_khong_tang": true,
+  "suc_khoe_0": true,
+  "khan_cap_khong_giam": true
+ }
+}

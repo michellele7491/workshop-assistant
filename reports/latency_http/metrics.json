@@ -1,0 +1,14 @@
+{
+  "run": "latency_http",
+  "pack": "packs/demo-ngu-ngon/pack.yaml",
+  "options": {
+    "skip_todo": true
+  },
+  "n": 50,
+  "khoi_dong_ms": 49.5,
+  "p50_ms": 1.46,
+  "p95_ms": 1.87,
+  "max_ms": 2.47,
+  "may": "Linux aarch64, Python 3.10.12",
+  "ghi_chu": "HTTP loopback, tuần tự, không gồm mạng thật; máy đo là máy ảo phát triển, không phải máy chủ triển khai"
+}

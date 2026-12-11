@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giao diện kỹ thuật — trợ lý workshop</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#1f2420; --muted:#6b706b; --line:#e3e0d8;
+          --ok:#2f6f4f; --warn:#a86a12; --stop:#a33a2b; --info:#3d5a80; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 20px 10px; max-width:820px; margin:auto; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .note { margin-top:10px; padding:8px 12px; border:1px solid #e9d6b0; background:#fbf3e3; border-radius:8px; font-size:13px; }
+  main { max-width:820px; margin:auto; padding:0 20px 140px; }
+  .msg { margin:14px 0; }
+  .q { text-align:right; }
+  .q span { display:inline-block; background:#2f3a33; color:#fff; padding:8px 12px; border-radius:14px 14px 2px 14px; max-width:80%; text-align:left; }
+  .a { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:99px; color:#fff; margin-right:6px; }
+  .tra_loi{background:var(--ok)} .chuyen_nguoi{background:var(--warn)} .khan_cap{background:var(--stop)} .tu_choi{background:var(--info)}
+  .meta { color:var(--muted); font-size:12px; margin-top:8px; }
+  .meta code { background:#f0eee8; padding:1px 5px; border-radius:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; }
+  .chips button { border:1px solid var(--line); background:#fff; border-radius:99px; padding:5px 10px; font-size:13px; cursor:pointer; }
+  form { position:fixed; bottom:0; left:0; right:0; background:linear-gradient(transparent,var(--bg) 30%); padding:24px 20px 18px; }
+  .bar { max-width:820px; margin:auto; display:flex; gap:8px; }
+  input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
+  button.send { padding:0 18px; border:0; border-radius:10px; background:#2f3a33; color:#fff; font-size:15px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trợ lý workshop <span id="ws"></span></h1>
+  <div class="sub">Baseline v0 · quy tắc an toàn + phân loại TF-IDF + trả lời nguyên văn từ gói workshop (không dùng LLM)</div>
+  <div class="note">Bản thử nghiệm cho capstone. Thông tin trong gói <b>chưa được Inti Healing duyệt</b>. Trợ lý không tư vấn sức khỏe và không tự hủy, hoàn tiền hay xác nhận thanh toán.</div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="log"></main>
+<form id="f"><div class="bar"><input id="m" maxlength="1000" placeholder="Nhập câu hỏi của học viên…" autocomplete="off"><button class="send">Gửi</button></div></form>
+<script>
+const NHAN = {tra_loi:"Trả lời", chuyen_nguoi:"Chuyển người phụ trách", khan_cap:"Khẩn cấp", tu_choi:"Ngoài phạm vi"};
+const MAU = ["Em lấy link Zoom ở đâu?","Đi học cần chuẩn bị những gì?","Ngày 2 học những gì?","Học phí bao nhiêu ạ?",
+             "Em bị tiểu đường có học được không?","Em uống nước muối xong bị chóng mặt","Em muốn hủy và hoàn tiền","Giải mã giấc mơ giúp em"];
+const log = document.getElementById("log"), m = document.getElementById("m");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("/health").then(r=>r.json()).then(h=>document.getElementById("ws").textContent="· "+h.workshop).catch(()=>{});
+MAU.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>ask(t);document.getElementById("chips").appendChild(b);});
+async function ask(text){
+  log.insertAdjacentHTML("beforeend", `<div class="msg q"><span>${esc(text)}</span></div>`);
+  let r;
+  try { const res = await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})});
+        r = await res.json(); if(!res.ok) throw new Error(r.error||res.status); }
+  catch(e){ log.insertAdjacentHTML("beforeend", `<div class="msg a">Lỗi: ${esc(e.message)}</div>`); return; }
+  const top = r.top3.map(([i,s])=>`${i} ${s}`).join(" · ");
+  log.insertAdjacentHTML("beforeend", `<div class="msg a">
+    <span class="badge ${r.hanh_dong}">${NHAN[r.hanh_dong]||r.hanh_dong}</span>${esc(r.tra_loi)}
+    <div class="meta">intent <code>${esc(r.intent)}</code> · điểm ${r.diem} · top-3: ${esc(top)}
+    ${r.ly_do.length?` · lý do: ${esc(r.ly_do.join(", "))}`:""}
+    ${r.nguon.length?`<br>nguồn: ${r.nguon.map(n=>`<code>${esc(n)}</code>`).join(" ")}`:""} · ${r.ms} ms</div></div>`);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+document.getElementById("f").onsubmit = e => { e.preventDefault(); const t=m.value.trim(); if(t){ ask(t); m.value=""; } };
+</script>
+</body>
+</html>

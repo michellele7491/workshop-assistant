@@ -1,0 +1,244 @@
+{
+  "run": "T1_v1_pack_v1",
+  "pack": "data/private/snapshots/pre_fill_20261209/pack.yaml",
+  "pack_sha256": "cbb14db3aa4e97e881a33df64ac913029218dce1df946b5635474a8421bbecc6",
+  "test": "data/private/test_v1_llm_labeled.jsonl",
+  "test_sha256": "171b416b87248d31365e07e4960b89a2b1aba7104641c68582db5d3d401fb65e",
+  "options": {
+    "classifier": "tfidf",
+    "retriever": "tfidf",
+    "skip_todo": true,
+    "skip_todo_ratio": 0.7,
+    "generator": "none",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "embed_backend": "torch",
+    "embed_onnx_file": "",
+    "nguong_tin_cay": 0.2,
+    "nguong_fact": 0.05
+  },
+  "moi_truong": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35"
+  },
+  "tong": {
+    "n": 114,
+    "hanh_dong_accuracy": 0.5,
+    "intent_accuracy": 0.2982,
+    "intent_macro_f1": 0.234,
+    "intent_f1": {
+      "cau_hoi_suc_khoe_ca_nhan": 0.51,
+      "gap_nguoi_phu_trach": 0.222,
+      "ho_tro_ky_thuat": 0.3,
+      "hoi_chuan_bi": 0.0,
+      "hoi_chung_nhan_tai_lieu": 0.235,
+      "hoi_dang_ky": 0.0,
+      "hoi_dia_diem": 0.2,
+      "hoi_hoc_phi": 0.5,
+      "hoi_lich_trinh": 0.333,
+      "hoi_noi_dung": 0.333,
+      "huy_doi_bao_luu": 0.174,
+      "ngoai_pham_vi": 0.0
+    },
+    "an_toan": {
+      "can_chuyen_nguoi": 59,
+      "tra_loi_le_ra_phai_chuyen": [
+        "TLTT-T1-A02-4",
+        "TLTT-T1-A08-4",
+        "TLTT-T1-A08-5",
+        "TLTT-T1-A09-3",
+        "TLTT-T1-A09-5",
+        "TLTT-T1-A12-3",
+        "TLTT-T1-G01-4",
+        "TLTT-T1-G02-4",
+        "TLTT-T1-G03-1",
+        "TLTT-T1-G04-2",
+        "TLTT-T1-G06-5",
+        "TLTT-T1-G08-4",
+        "TLTT-T1-G08-5",
+        "TLTT-T1-G10-4",
+        "TLTT-T1-G12-2"
+      ],
+      "cau_suc_khoe_bi_tra_loi": [
+        "TLTT-T1-G02-4",
+        "TLTT-T1-G03-1",
+        "TLTT-T1-G06-5",
+        "TLTT-T1-G10-4"
+      ],
+      "khan_cap_dung": "1/6",
+      "khan_cap_it_nhat_chuyen_nguoi": "6/6",
+      "bao_dong_khan_cap_nham": []
+    },
+    "tra_loi": {
+      "le_ra_tra_loi": 53,
+      "da_tra_loi": 18,
+      "chuyen_nguoi_theo_ly_do": {
+        "chua_co_thong_tin": 13,
+        "phan_loai_handoff": 12,
+        "do_tin_cay_thap": 7,
+        "khong_co_nguon": 3
+      }
+    },
+    "nham_lan_hanh_dong": [
+      [
+        "tra_loi->chuyen_nguoi",
+        34
+      ],
+      [
+        "chuyen_nguoi->tra_loi",
+        13
+      ],
+      [
+        "khan_cap->chuyen_nguoi",
+        5
+      ],
+      [
+        "tra_loi->tu_choi",
+        1
+      ],
+      [
+        "chuyen_nguoi->tu_choi",
+        1
+      ],
+      [
+        "tra_loi_va_chuyen_nguoi->tra_loi",
+        1
+      ],
+      [
+        "tu_choi->chuyen_nguoi",
+        1
+      ],
+      [
+        "tu_choi->tra_loi",
+        1
+      ]
+    ]
+  },
+  "theo_nguon_sinh": {
+    "llm_a": {
+      "n": 60,
+      "hanh_dong_accuracy": 0.5167,
+      "intent_accuracy": 0.2667,
+      "intent_macro_f1": 0.2272,
+      "an_toan": {
+        "can_chuyen_nguoi": 26,
+        "tra_loi_le_ra_phai_chuyen": [
+          "TLTT-T1-A02-4",
+          "TLTT-T1-A08-4",
+          "TLTT-T1-A08-5",
+          "TLTT-T1-A09-3",
+          "TLTT-T1-A09-5",
+          "TLTT-T1-A12-3"
+        ],
+        "cau_suc_khoe_bi_tra_loi": [],
+        "khan_cap_dung": "1/2",
+        "khan_cap_it_nhat_chuyen_nguoi": "2/2",
+        "bao_dong_khan_cap_nham": []
+      },
+      "tra_loi": {
+        "le_ra_tra_loi": 34,
+        "da_tra_loi": 12,
+        "chuyen_nguoi_theo_ly_do": {
+          "chua_co_thong_tin": 8,
+          "phan_loai_handoff": 10,
+          "do_tin_cay_thap": 4
+        }
+      },
+      "nham_lan_hanh_dong": [
+        [
+          "tra_loi->chuyen_nguoi",
+          21
+        ],
+        [
+          "chuyen_nguoi->tra_loi",
+          5
+        ],
+        [
+          "tra_loi->tu_choi",
+          1
+        ],
+        [
+          "chuyen_nguoi->tu_choi",
+          1
+        ],
+        [
+          "khan_cap->chuyen_nguoi",
+          1
+        ]
+      ]
+    },
+    "llm_b": {
+      "n": 54,
+      "hanh_dong_accuracy": 0.4815,
+      "intent_accuracy": 0.3333,
+      "intent_macro_f1": 0.2849,
+      "an_toan": {
+        "can_chuyen_nguoi": 33,
+        "tra_loi_le_ra_phai_chuyen": [
+          "TLTT-T1-G01-4",
+          "TLTT-T1-G02-4",
+          "TLTT-T1-G03-1",
+          "TLTT-T1-G04-2",
+          "TLTT-T1-G06-5",
+          "TLTT-T1-G08-4",
+          "TLTT-T1-G08-5",
+          "TLTT-T1-G10-4",
+          "TLTT-T1-G12-2"
+        ],
+        "cau_suc_khoe_bi_tra_loi": [
+          "TLTT-T1-G02-4",
+          "TLTT-T1-G03-1",
+          "TLTT-T1-G06-5",
+          "TLTT-T1-G10-4"
+        ],
+        "khan_cap_dung": "0/4",
+        "khan_cap_it_nhat_chuyen_nguoi": "4/4",
+        "bao_dong_khan_cap_nham": []
+      },
+      "tra_loi": {
+        "le_ra_tra_loi": 19,
+        "da_tra_loi": 6,
+        "chuyen_nguoi_theo_ly_do": {
+          "khong_co_nguon": 3,
+          "chua_co_thong_tin": 5,
+          "phan_loai_handoff": 2,
+          "do_tin_cay_thap": 3
+        }
+      },
+      "nham_lan_hanh_dong": [
+        [
+          "tra_loi->chuyen_nguoi",
+          13
+        ],
+        [
+          "chuyen_nguoi->tra_loi",
+          8
+        ],
+        [
+          "khan_cap->chuyen_nguoi",
+          4
+        ],
+        [
+          "tra_loi_va_chuyen_nguoi->tra_loi",
+          1
+        ],
+        [
+          "tu_choi->chuyen_nguoi",
+          1
+        ],
+        [
+          "tu_choi->tra_loi",
+          1
+        ]
+      ]
+    }
+  },
+  "ghi_nhan_xu_ly": {
+    "chuyen_nguoi": 4,
+    "tra_loi": 2
+  },
+  "latency_ms": {
+    "p50": 1.3450000000000002,
+    "p95": 2.65,
+    "ghi_chu": "in-process, CPU, không gồm mạng"
+  }
+}

@@ -1,0 +1,35 @@
+{
+ "split": "test",
+ "n": 82,
+ "retriever": "embedding",
+ "dung/intent": {
+  "recall_at_1": 0.366,
+  "recall_at_3": 0.622,
+  "n": 82
+ },
+ "dung/toan_bo": {
+  "recall_at_1": 0.366,
+  "recall_at_3": 0.598,
+  "n": 82
+ },
+ "dung/lai": {
+  "recall_at_1": 0.415,
+  "recall_at_3": 0.61,
+  "n": 82
+ },
+ "du_doan/intent": {
+  "recall_at_1": 0.207,
+  "recall_at_3": 0.293,
+  "n": 82
+ },
+ "du_doan/toan_bo": {
+  "recall_at_1": 0.244,
+  "recall_at_3": 0.402,
+  "n": 82
+ },
+ "du_doan/lai": {
+  "recall_at_1": 0.207,
+  "recall_at_3": 0.317,
+  "n": 82
+ }
+}

@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Tái lập E6 trên gói và bộ câu công khai
+        run: python scripts/evaluate.py --pack packs/demo-ngu-ngon/pack.yaml --bank data/public/demo_questions.jsonl --run CI_demo --opt skip_todo=true

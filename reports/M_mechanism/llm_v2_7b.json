@@ -1,0 +1,27 @@
+{
+ "variant": "v2_7b",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "prompt": "v2",
+ "4bit": true,
+ "dev": {
+  "n": 32,
+  "tu_choi": 3,
+  "bia_so": 1,
+  "theo_nhom": {
+   "dev": "tra_loi 29/32"
+  },
+  "latency_ms_p50": 1753.35
+ },
+ "test": {
+  "n": 82,
+  "tu_choi": 22,
+  "bia_so": 5,
+  "theo_nhom": {
+   "A_co_san_trong_doan": "tra_loi 18/22",
+   "B_can_suy_luan": "tra_loi 5/10",
+   "C_doan_khong_du": "tra_loi 3/11",
+   "D_v1_da_tra_loi": "tra_loi 34/39"
+  },
+  "latency_ms_p50": 1289.1999999999998
+ }
+}

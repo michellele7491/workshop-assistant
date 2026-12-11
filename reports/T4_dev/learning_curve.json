@@ -1,0 +1,10 @@
+{
+ "mo_ta": "Đường học: intent accuracy ngoài fold (dev v4, 5 fold nhóm) theo số câu có nhãn được học thêm (ngoài 119 câu mẫu); trung bình 3 lần lấy mẫu",
+ "ket_qua": {
+  "0": 0.43,
+  "121": 0.551,
+  "243": 0.604,
+  "365": 0.636,
+  "487": 0.658
+ }
+}

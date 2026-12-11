@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo học sau mỗi khóa</title>
+<style>
+  :root { --bg:#f3f2ee; --card:#fff; --ink:#1f2420; --muted:#6b706b; --line:#e3e0d8; --ok:#2f6f4f; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:980px; margin:auto; padding:18px 20px 60px; }
+  h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .tiles { display:flex; flex-wrap:wrap; gap:10px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-width:170px; }
+  .tile b { display:block; font-size:24px; color:var(--ok); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); font-size:13px; }
+  th { background:#f7f6f2; }
+  .note { color:var(--muted); font-size:12px; margin-top:8px; }
+  a { color:#3d5a80; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Báo cáo học sau mỗi khóa</h1>
+  <div class="sub">Mỗi lần người duyệt xác nhận hoặc sửa loại câu, hệ thống có thêm một cặp câu hỏi để học. Cuối khóa, chạy
+    <code>scripts/bao_cao_khoa.py</code> để ghi báo cáo và đưa các cặp mới vào phiên bản kế tiếp. · <a href="/btc">← Hàng đợi</a></div>
+
+  <h2>Khóa đang chạy (cập nhật trực tiếp)</h2>
+  <div class="tiles" id="live"></div>
+  <div class="note" id="livenote"></div>
+
+  <h2>Lịch sử theo khóa</h2>
+  <table><thead><tr><th>Khóa</th><th>Ngày</th><th>Tin có phản hồi</th><th>Máy đoán đúng loại câu (tin mới)</th><th>Cặp mới để học</th><th>Câu trả lời chuẩn mới</th><th>Dữ liệu học trước → sau</th><th>Intent (CV) cũ → sau</th></tr></thead>
+    <tbody id="hist"><tr><td colspan="8" class="note">Chưa có khóa nào được tổng kết.</td></tr></tbody></table>
+
+  <h2>Các vòng phát triển trước khi chạy thật (tin giả lập)</h2>
+  <table><thead><tr><th>Dữ liệu học</th><th>Intent đúng (dev, đo ngoài fold)</th></tr></thead>
+    <tbody>
+      <tr><td>119 câu mẫu viết tay</td><td>43%</td></tr>
+      <tr><td>+ 121 câu có nhãn</td><td>55%</td></tr>
+      <tr><td>+ 243 câu</td><td>60%</td></tr>
+      <tr><td>+ 487 câu</td><td>66%</td></tr>
+    </tbody></table>
+  <div class="note">Mỗi lần gấp đôi dữ liệu có nhãn: khoảng +5 điểm (reports/T4_dev/learning_curve.json). Khi chạy thật, cột "máy đoán đúng" của khóa sau cho biết việc học thêm có hiệu quả thật hay không.</div>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NHOM = {khan_cap:"Khẩn cấp", suc_khoe:"Sức khỏe", can_nguoi:"Cần người xử lý", thong_tin:"Thông tin, thủ tục", ghi_nhan:"Ghi nhận", ngoai_pham_vi:"Ngoài phạm vi"};
+const pct = x => x == null ? "—" : Math.round(x * 100) + "%";
+async function load() {
+  const j = await (await fetch("/api/bao-cao")).json();
+  const k = j.khoa_hien_tai;
+  document.getElementById("live").innerHTML =
+    `<div class="tile"><b>${k.so_tin_da_duyet_co_phan_hoi}</b>tin đã duyệt có phản hồi</div>` +
+    `<div class="tile"><b>${pct(k.may_doan_dung_loai_cau)}</b>máy đoán đúng loại câu</div>` +
+    `<div class="tile"><b>+${k.cap_cau_hoi_moi}</b>cặp câu hỏi mới đã học</div>` +
+    `<div class="tile"><b>${k.cau_tra_loi_chuan}</b>câu trả lời chuẩn</div>` +
+    `<div class="tile"><b>${k.tong_du_lieu_hoc}</b>câu trong dữ liệu học</div>`;
+  document.getElementById("livenote").textContent = "Theo nhóm: " + (Object.entries(k.theo_nhom).map(([g, v]) => `${NHOM[g] || g} ${v.dung}/${v.n} đúng`).join(" · ") || "chưa có");
+  if (j.lich_su.length) document.getElementById("hist").innerHTML = j.lich_su.map(h =>
+    `<tr><td>${esc(h.khoa)}</td><td>${esc(h.ngay)}</td><td>${h.so_tin_co_phan_hoi}</td><td>${pct(h.may_doan_dung_loai_cau)}</td><td>+${h.cap_cau_hoi_moi}</td><td>${h.cau_tra_loi_chuan_moi}</td><td>${h.du_lieu_hoc_truoc} → ${h.du_lieu_hoc_sau}</td><td>${pct(h.intent_cv_du_lieu_cu)} → ${pct(h.intent_cv_sau_khi_them)}</td></tr>`).join("");
+}
+load(); setInterval(load, 3000);
+</script>
+</body>
+</html>

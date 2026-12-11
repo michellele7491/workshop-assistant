@@ -1,0 +1,17 @@
+# Dữ liệu riêng của IH: không đưa lên repo công khai
+data/private/
+# Gói workshop thật chỉ công khai khi IH đồng ý (meta.duoc_phep_cong_khai)
+packs/thanh-loc-than-tam-2026-09/
+packs/*/docs/*
+!packs/*/docs/.gitkeep
+__pycache__/
+.DS_Store
+artifacts/
+
+# Ghi chú làm việc, không phát hành
+docs/QA_PREP.md
+docs/SUBMISSION_CHECKLIST.md
+docs/DE_BAI_CAPSTONE.md
+_to_delete/
+reports/CI_demo/
+docs/KICH_BAN_VIDEO.md

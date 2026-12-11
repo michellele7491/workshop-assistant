@@ -1,0 +1,117 @@
+{
+ "n": 609,
+ "n_co_dau": 563,
+ "model": "intfloat/multilingual-e5-small",
+ "tfidf": {
+  "intent_accuracy": 0.6585,
+  "acc_tren_cau_co_dau": 0.6519,
+  "auroc_diem_top1": 0.7080615768271629,
+  "diem_top1_p10_p50_p90": [
+   0.216,
+   0.32,
+   0.535
+  ],
+  "khoang_cach_top1_top2_p50": 0.0812,
+  "coverage_khi_chinh_xac_90": 0.22
+ },
+ "tfidf_strip": {
+  "intent_accuracy": 0.6585,
+  "acc_tren_cau_co_dau": 0.6519,
+  "auroc_diem_top1": 0.7080615768271629,
+  "diem_top1_p10_p50_p90": [
+   0.216,
+   0.32,
+   0.535
+  ],
+  "khoang_cach_top1_top2_p50": 0.0812,
+  "coverage_khi_chinh_xac_90": 0.22
+ },
+ "e5_raw": {
+  "intent_accuracy": 0.6305,
+  "acc_tren_cau_co_dau": 0.6607,
+  "auroc_diem_top1": 0.6787731481481482,
+  "diem_top1_p10_p50_p90": [
+   0.897,
+   0.918,
+   0.946
+  ],
+  "khoang_cach_top1_top2_p50": 0.0133,
+  "coverage_khi_chinh_xac_90": 0.1856
+ },
+ "e5_plain": {
+  "intent_accuracy": 0.4548,
+  "acc_tren_cau_co_dau": 0.4583,
+  "auroc_diem_top1": 0.6006154582227828,
+  "diem_top1_p10_p50_p90": [
+   0.921,
+   0.938,
+   0.955
+  ],
+  "khoang_cach_top1_top2_p50": 0.0054,
+  "coverage_khi_chinh_xac_90": 0.0361
+ },
+ "e5_strip": {
+  "intent_accuracy": 0.3186,
+  "acc_tren_cau_co_dau": 0.3233,
+  "auroc_diem_top1": 0.6034902496584276,
+  "diem_top1_p10_p50_p90": [
+   0.889,
+   0.908,
+   0.928
+  ],
+  "khoang_cach_top1_top2_p50": 0.0079,
+  "coverage_khi_chinh_xac_90": 0.0016
+ },
+ "e5_119": {
+  "intent_accuracy": 0.445,
+  "acc_tren_cau_co_dau": 0.4707,
+  "auroc_diem_top1": 0.6600471626018035,
+  "diem_top1_p10_p50_p90": [
+   0.862,
+   0.885,
+   0.92
+  ],
+  "khoang_cach_top1_top2_p50": 0.0095,
+  "coverage_khi_chinh_xac_90": 0.0558
+ },
+ "H1_giam_khi_bo_dau": {
+  "tfidf": 0.0,
+  "e5": 0.3374
+ },
+ "H4_theo_do_trung_tu": {
+  "trung_it": {
+   "n": 198,
+   "nguong_jaccard": [
+    0.222,
+    0.316
+   ],
+   "tfidf": 0.3485,
+   "e5": 0.3788
+  },
+  "trung_vua": {
+   "n": 200,
+   "nguong_jaccard": [
+    0.222,
+    0.316
+   ],
+   "tfidf": 0.7,
+   "e5": 0.655
+  },
+  "trung_nhieu": {
+   "n": 211,
+   "nguong_jaccard": [
+    0.222,
+    0.316
+   ],
+   "tfidf": 0.91,
+   "e5": 0.8436
+  }
+ },
+ "H4_bo_tro": {
+  "chi_tfidf_dung": 86,
+  "chi_e5_dung": 69,
+  "ca_hai_dung": 315,
+  "tran_neu_chon_dung_ben": 0.7718
+ },
+ "H2_cosine_cap_ngau_nhien_e5": 0.8321
+}

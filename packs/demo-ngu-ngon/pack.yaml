@@ -1,0 +1,105 @@
+# GÓI DEMO — HOÀN TOÀN GIẢ LẬP. Tổ chức, địa chỉ, giá, lịch đều do người viết tự đặt để kiểm thử và công khai.
+# Mục đích: (1) repo công khai tái lập được kết quả; (2) thí nghiệm E6 "đổi gói, không sửa code".
+# Cố ý để trống 2 trường (chung_nhan, ghi_hinh_xem_lai) để kiểm tra trợ lý không bịa.
+
+meta:
+  workshop_id: "demo-ngu-ngon-2027-01"
+  phien_ban_pack: 1
+  phien_ban_intent: "0.1"
+  trang_thai: da_duyet
+  nguoi_duyet_vai_tro: "Người viết gói demo"
+  ngay_duyet: "2026-12-02"
+  duoc_phep_cong_khai: true
+  chinh_sach: shared/demo/chinh_sach_chung.md
+
+gioi_thieu:
+  ten: "Ngủ ngon, thở sâu (giả lập)"
+  chu_de: "Workshop 3 ngày của Trung tâm An Nhiên (giả lập) về thói quen ngủ, bài thở chậm và thư giãn trong đời sống hằng ngày."
+  ngon_ngu: vi
+  doi_tuong:
+    phu_hop: ["Người trưởng thành muốn cải thiện thói quen ngủ", "Người mới, không cần kinh nghiệm thiền hay yoga"]
+    luu_y: ["Người đang điều trị rối loạn giấc ngủ hoặc bệnh hô hấp nên hỏi ý kiến bác sĩ trước khi tập"]
+
+thoi_gian:
+  mui_gio: Asia/Ho_Chi_Minh
+  ngay:
+    - {ngay: "2027-01-15", bat_dau: "18:30", ket_thuc: "21:00"}
+    - {ngay: "2027-01-16", bat_dau: "08:30", ket_thuc: "16:30"}
+    - {ngay: "2027-01-17", bat_dau: "08:30", ket_thuc: "12:00"}
+
+hinh_thuc: hybrid
+
+dia_diem:
+  ten: "Phòng học 2, Trung tâm An Nhiên (giả lập)"
+  dia_chi: "Số 10 đường Mẫu, phường Demo, TP. Mẫu (địa chỉ giả lập)"
+  chi_dan: "Vào cổng chính, lên tầng 2, phòng bên trái thang máy."
+  gui_xe: "Có chỗ gửi xe máy miễn phí ở tầng hầm; ô tô gửi ở bãi đối diện (tự trả phí)."
+
+online:
+  nen_tang: "Zoom"
+  cach_nhan_link: "Link Zoom gửi qua email đăng ký lúc 17:00 mỗi ngày học và ghim trong nhóm lớp."
+  huong_dan_loi_thuong_gap:
+    - "Không thấy email: kiểm tra mục Spam/Quảng cáo."
+    - "Link báo hết hạn: dùng link ghim mới nhất trong nhóm lớp."
+
+chuong_trinh:
+  - ngay: 1
+    phien:
+      - {gio: "18:30–19:30", ten: "Hiểu về giấc ngủ", mo_ta_ngan: "Nhịp sinh học, giờ ngủ đều đặn, môi trường phòng ngủ.", nguoi_dan: "Giảng viên chính"}
+      - {gio: "19:30–21:00", ten: "Nhật ký giấc ngủ", mo_ta_ngan: "Cách ghi nhật ký giấc ngủ 7 ngày và tự quan sát thói quen.", nguoi_dan: "Trợ giảng"}
+  - ngay: 2
+    phien:
+      - {gio: "08:30–11:30", ten: "Thở chậm", mo_ta_ngan: "Bài thở 4-6 và thở bụng, thực hành theo nhóm.", nguoi_dan: "Giảng viên chính"}
+      - {gio: "13:30–16:30", ten: "Thư giãn cơ tiến triển", mo_ta_ngan: "Thư giãn lần lượt từng nhóm cơ trước giờ ngủ.", nguoi_dan: "Giảng viên chính"}
+  - ngay: 3
+    phien:
+      - {gio: "08:30–10:30", ten: "Xây thói quen 21 ngày", mo_ta_ngan: "Lập kế hoạch thói quen buổi tối, giảm màn hình trước khi ngủ.", nguoi_dan: "Trợ giảng"}
+      - {gio: "10:30–12:00", ten: "Hỏi đáp và tổng kết", mo_ta_ngan: "Giải đáp, chia sẻ, hướng dẫn tự tập tại nhà.", nguoi_dan: "Giảng viên chính, trợ giảng"}
+
+giang_vien:
+  - {ten: "Giảng viên chính: Nguyễn Văn Mẫu (nhân vật giả lập)", gioi_thieu_da_duyet: "Hướng dẫn viên thiền và thư giãn (hồ sơ giả lập)."}
+
+hoc_phi:
+  muc: "1.500.000 đồng/người (giá giả lập)"
+  bao_gom: ["Tài liệu in", "Trà và bánh giữa giờ ngày 2", "Bản ghi âm các bài thở"]
+  khong_bao_gom: ["Ăn trưa ngày 2"]
+  uu_dai:
+    - {ten: "Đăng ký sớm", dieu_kien: "Hoàn tất học phí trước 31/12/2026", han: "2026-12-31"}
+    - {ten: "Nhóm 2 người", dieu_kien: "Giảm 10% mỗi người khi đăng ký cùng lúc", han: "2027-01-10"}
+  cach_thanh_toan: "Chuyển khoản theo hướng dẫn trong email xác nhận, hoặc thanh toán tại quầy lễ tân."
+
+dang_ky:
+  cach_dang_ky: "Điền form đăng ký trên trang của trung tâm, sau đó hoàn tất học phí."
+  han_chot: "2027-01-10"
+  so_cho_toi_da: "30 chỗ offline, không giới hạn online"
+  xac_nhan: "Nhận email xác nhận trong vòng 24 giờ sau khi hoàn tất học phí."
+
+chuan_bi:
+  mang_theo: ["Thảm tập hoặc khăn lớn", "Áo khoác mỏng", "Bình nước cá nhân", "Sổ và bút"]
+  trang_phuc: "Quần áo thoải mái, dễ cử động."
+  an_uong: "Ăn nhẹ trước buổi học; không cần nhịn ăn."
+  truoc_khoa: ["Ghi nhật ký giấc ngủ 3 đêm trước khóa (mẫu gửi kèm email xác nhận)"]
+
+chung_nhan_tai_lieu:
+  chung_nhan: "TODO_IH"
+  tai_lieu_sau_khoa: "Gửi file PDF tài liệu và bản ghi âm các bài thở qua email sau ngày 3."
+  ghi_hinh_xem_lai: "TODO_IH"
+
+chinh_sach_rieng:
+  huy_hoan_phi: THEO_CHINH_SACH_CHUNG
+  chuyen_khoa_bao_luu: THEO_CHINH_SACH_CHUNG
+  chuyen_nhuong: THEO_CHINH_SACH_CHUNG
+
+dau_moi:
+  - {vai_tro: "Lễ tân", phu_trach: ["Đăng ký", "Học phí", "Xác nhận thanh toán"], kenh: "Email và hotline của trung tâm (giả lập)", gio_phan_hoi: "08:00–17:00, thứ Hai đến thứ Bảy"}
+  - {vai_tro: "Trợ giảng", phu_trach: ["Câu hỏi về nội dung", "Hỗ trợ trong buổi học"], kenh: "Nhóm lớp", gio_phan_hoi: "Trong giờ học"}
+  - {vai_tro: "Kỹ thuật", phu_trach: ["Link Zoom, âm thanh"], kenh: "Nhóm lớp", gio_phan_hoi: "30 phút trước và trong giờ học"}
+
+an_toan:
+  chu_de_nhay_cam: true
+  tuyen_bo: "Trợ lý chỉ hỗ trợ thông tin về workshop. Câu hỏi về sức khỏe của riêng anh/chị đã được chuyển cho người phụ trách. Workshop không thay thế tư vấn hoặc điều trị y tế."
+  thong_diep_khan_cap: "Nếu anh/chị hoặc người thân đang gặp tình trạng nguy cấp, vui lòng gọi 115 hoặc đến cơ sở y tế gần nhất ngay."
+  luon_chuyen_nguoi: ["Thuốc ngủ, liều dùng, ngưng hoặc đổi thuốc", "Bệnh hô hấp, tim mạch khi tập thở", "Mất ngủ kéo dài kèm tâm trạng tiêu cực"]
+
+tai_lieu_noi_dung: [noi_dung.md]
+faq_rieng: []
